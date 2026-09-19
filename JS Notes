@@ -1,0 +1,19 @@
+JavaScript
+	-it is a typical interpreted language, the interpreter will be the js engine built into the browser. this is one way of execute the js file.
+	- another way is using the node js, its an interpeter but installed independently of browsers as an envirnoment in the computers os.
+	- Modern js engines use the Just In Time(JIT) compilation technique. this consist of compiling code fragments during the execution of the program
+	and allows to increase its performance.
+	
+History: 
+	-In 1995 Netscape Corps -Brendan Rich, task to develop new langauge for their product, the Netscape navigator web browser.
+	- the new lang..called as Livescript, soon change to Javascript, the  main task was add dynamics to websites, which would allow user interaction.
+	- Client-side: the code to be executed is loaded together with the page in the browser, on the user side.
+	- 95% of webpages  embed js code within them.
+	- Backend: server side parts of complex web application, these protgrams are  executed on the server,processing data.
+	-code obfuscation: which consist of transforming our ready script into a slighly less readable form
+	-static typing: where a variable can only contain one type of variable.
+	
+    - Package manager: the management of libraries or components of the development envirnoment.
+    - Task runners and module bundlers: to automate the process of software development and merge the resulting code from many files and libraries.
+    - testing frameworks: automatic testing of the correctness of our program in search of potential errors.
+    - security analyzers: used to control the security of out solutions.

@@ -1,0 +1,2600 @@
+PHP
+Origin Of PHP
+    - one of the most widely used server-side scripting Language started in 1994 by Rasmus Lerdorf.
+    - started as the CGI script for tracking visitors to your online resume. Original name of php is Personal Home Page Tools, 
+    primitive but functional way of building dynamic websites.
+    - in 1995 added woking with web forms and communicating  with database, and released the PHP/FI(Form Interpreter) version.
+    - PHP3 Andi Gutmans and Zeev Suraski rewrite and made more robust and flexible for web development.
+    - PHP4 released in 2000, Andi and Zeev added Object-oriented features.
+    - PHP5 in 2004,introduce the complete object model and Error Handling improvements.
+   		example code of PHP/FI:
+   			  	<!--include /text/header.html-->
+   				
+   				<!--getenv HTTP_USER_AGENT-->
+   				<!--ifsubstr $exec_resukt Mozilla-->
+   					Hey, you are using Netscape!<p>
+   				<!--endif-->
+   				
+   				<!--sql database select * from table where user='$username'-->
+   				<!--ifless $numentries 1-->
+   					Sorry, that record does not exist<p>
+   				<!--endif exit-->
+   				Welcome <!--$user-->!<p>
+   				You have <!--$index:0-->credits left in your account.<p>
+   				
+   				<!--include /text/footer.html-->
+   				
+Evolution of PHP versions
+    PHP5: 
+	    - in jul 2004 was major milestone for php.-
+	    - class and Objects are more powerful and flexible.
+	    - classes can give the programmatic object model beatiful and practical look and better effectiveness due to restricted 
+	    visibility(public,private and protected), and due to its properties and methods(class functions.)
+	    - introduced the exceptions inspired by other languages like java and C++.
+	    - added the more powerful extension like PDO and MySQLi extention provide to connect to MySQL databases.
+	    - The SimpleXML extension simplifies the editiong and analysis of XML data.
+	    - Added SOAP pricing to ease integration with web-based services over SOAP.
+	    - It's the 1st prog. lang. for the web, giving devlprs a greater level of control and flexibility as well as ease of use.This enable
+	    the creation of complex and more powerfull web applications as well as the implemenation of vague innovation projects on the web.
+    
+    PHP5.6:
+	    - released in aug 2014,last major release of php5 and the main goal is increase language constitency ,improve performance and add
+	    functionality req. by users and the devlpment community.
+	    
+	    -> Variable argument support:
+	    	- intro the splat operator syntax(...) for representing vaariable arguments in functions and methods.This allowed devlopers to 
+	    	pass a variable number of args to a function, making more flexible and less error prone.
+			    	ex: <?php
+			    	    function sumNumbers(...$numbers){
+			    	      $total = 0;
+			    	      foreach ($numbers as $number){
+			    	        $total += $number;
+			    	      }
+			    	      return $total;
+			    	    }
+			    	    
+			    	    echo sumNumbers(1,2,3,4,5); //output:15
+	    	    
+	    -> Importing func and namespace constants:
+	    	- it's allowed users to simplify the code and increase readability.
+	        		ex:<?php				<?php
+	        		   namespace MyNamespace;		use MyNamespace\myFunction;
+	        		   					use myNamespace\MY_FIRST_CONST;
+	        		   function myFunction(){	=>	
+	        		     echo "It's works!";		myFUnction(); //output:It's works
+	        		   }					echo MY_FIRST_CONST;  //output:123
+	        		   
+	        		   const MY_FIRST_CONST=123;
+	        		   
+	   -> Exponentiation operator:
+	   	- use the exponentiation operator (**), making it easier to perform complex mathematical operations.
+	       			ex:<?php
+	       			   $total = 2 ** 3;  //2 raised to the power of 3
+	       			   echo $total;  //output:8
+	       			   
+	   -> GMP Compatibility in common functions:
+	   	- Arbitratory precision number operations became easier with GNU Multiple Precision(GMP) library.
+			       ex:<?php
+			       $number1 = gmp_init(123);
+			       $number2 = gmp_init(456);
+			       
+			       $total = gmp_add($number1, $number2);
+			       echo gmp_strval($total);  //output:579
+	       
+	   -> Hash FUnction improvements:
+	   	- introduced hash_equals() for secure string comparision,which significantly improved the security of string handling in php.
+			      ex:<?php
+			      $string1 = 'hello';
+			      $string2 = 'HELLO';
+			      
+			      if(hash_equals($string1, $string2)){
+			      echo 'The strings are the same';
+			      }else{
+			      echo 'strings are different';
+			      }
+			 	//output :strings are different.
+	 	
+	   -> Deeper integration of Zend OPcache:
+	   	- which compiles php code into bytecode to speed up its performance, has been further integrated in php5.6, improves the
+	      performance of php applications.
+      
+   PHP6:
+	   - actually this version was never released,there were plans include significant improvements to Unicode support and other lang changes.
+	   due to technical challenges and complications during development,it is abandoned.
+	   - instead of php6 the team opted version 5.3, which introduced many improvements planned for php6,such as Unicode support. after v5.3
+	   v5.4,v5.5,v5.6 and so on. v5.6 was the most powerful version ,that impacted result of years of php improvements.
+   
+   PHP7:
+	   - introduced significant performance improvements,reduced memory consumptions and increased code execution speed.
+	   
+	   -> Performance improvements:
+	   	- php7.0 was introduction of the PHP Next Generstion(PHPNG) engine, which brought a significant performance boost over php5.6,and run
+	   twice as fast and used less memory.
+	   
+	   -> Return and scalar type declaration:
+	   	- It allowing devlprs to specify the type of values a function can take and the type of value it returns.this improved code quality
+	   and reduced the likelihood of errors.
+			   ex:<?php
+			   function calc(int $a, int $b):int{
+			   return $a + $b;
+			   }
+			   $total =calc(5,10);
+			   echo $total; //output:15;
+			   //the call below would result in a type error as an integer value is expected as an argument.
+	   		   //$total = calc(5.5,10);
+	   
+	   -> Spaceship operator( <=> ):
+	   	- which facilitates the comparision b/w 2 values, being able to indentify if they are equal, which is greater, or which is smaller.
+			   ex:<?php
+			   $a = 5;
+			   $b = 10;
+			   
+			   echo $a <=> $b; //output:-1 ,cause a is less than 
+			   echo $b <=> $a;  //output: 1,cause b is greater than a
+			   echo $a <=> $a;  //output: 0 ,cause a is equal to a
+	   
+	   -> Null coalescing operator( ?? ):
+	   	- it's lets you check that a variable is defined and not null before assigning a value to it.
+			   ex:<?php
+			   $name = isset($_GET['name']) ? $_GET['name'] : 'Visit';
+			   //with the null coalesce operator, the above code can be simplified to:
+			   
+			   $name = $_GET['name'] ?? 'Visit';
+			   //if the 'name' parameter is present in the URL it will be printed,otherwise 'Visit' will be printed.
+			   echo $name;
+	   
+	   -> Anonymous class declarations:
+	   	- which are useful when class is used only at runtime, and you do not need to reuse it elsewhere in the code.
+			   ex:<?php
+			   $message = new class{
+			   public function show(){
+			   echo "This is an anonymous class.";
+			   }
+			   };
+			   //output:This is an anonymous class.
+			   $message->show();
+	   
+	   -> Consistent errors:
+	   	- Fatal errors and error recovery have been greatly improved and many fatal errors has been replaced with exceptions,making it easier
+	   to catch and handle errors.
+	   
+	   -> Removal of old functions:
+	   	- removed several obsolete or dangerous functions and features, such as style runtime errors, short opening and closing ASP and tags.
+   
+   PHP7.4:
+	   - Released in nov 2019.
+	   
+	   -> Preloading:
+	   	- This feature allows the server to load php scripts into memory to increased execution speed.it can provide significant performance
+	   gains for complex web applications.
+	   
+	   ->Typed properties:
+	   	- It made possible to declare the type of a class property. Previously, you could only type arguments and the return value of a funct
+	   or method. This increases the security and robustness of the code.
+	   
+			  ex:<?php
+			  class Person{
+			  public string $name;
+			  public int $age;
+			  
+			  public function __construct(string $name, int $age){
+			  $this->name = $name;
+			  $this->age = $age;
+			  }
+			  }
+			  $person = new Person("nk", 26);
+			  echo $person->name; //o-p:nk
+	  		  echo $person->age; //o-p:26;
+	  
+	  -> Arrow functions:
+	  	- it provide a shorter and less verbose syntax for anonymous functions. in addition, they automatically capture variables from the parent scope.
+			  ex:<?php
+			  $numbers = [1,2,3,4,5];
+			  
+			  //Sum all numbers using an arrow functions
+			  $total = array_reduce($numbers, fn($carry, $number) => $carry+$number,0);
+			  
+			  echo $total; //o-p:15;
+	  
+	  -> Unpacking arrays:
+	  	- the ability to unpack arrays into other arrays,which can be very useful when deali ng with complex data.
+			  ex:<?php
+			  $first = [1,2,3];
+			  $second = [4,5,6];
+			  //Unacking arrays to create a new array
+			  $combined = [...$first, ...$second];
+			  
+			  print_r($combined);//o-p: Array ( [0] => 1[1] => 2[2] => 3[3] => 4[4] => 5[5] => 6 )
+	  
+	  -> Deprecation of old fetures:
+	  	- php7 and php7.4 removed and deprecated several deprecated or dangerous featuresof pave the way for php8.0, including access to undefined
+	  class members, the real type syntax and others.
+	  
+	  -> Performance improvements:
+	  	- the password_hash function is up to 20% faster in php7.4
+  
+  PHP8.0,8.1,8.2,8.3:
+	  - This release marked a major step forward in the evolution of php, reinforcing its place as one of the top programming lang. for web 
+	  development.
+	  
+	  -> Just-in-time (JIT) compiler:
+	  	- this compiler can ,in certain situations, significantly speed up a php code, making it a powerful addition to applications with 
+	  	a high degree of mathematical processing, such as machne learning, computer graphics and others.
+	  
+	  -> Union types:
+	  	- now possible to declare union types, means that you can declare that a parameter or function return can be of more than one type.
+			  	ex:<?php
+			  	function printNumber(int|float $number){
+			  	echo "number is: $number";
+			  	}
+			  	
+			  	printNumber(10); //number is 10
+			  	printNumber(3.14); //number is 3.14;
+	  	
+	  -> Attributes (or annotations):
+	  	- Attributes allow adding metadata to classes,methods,properties and functions.This metadata can be used to change the behavior of 
+	  	parts of the code or to be provide additional info that static analysis tools can use.
+	  	ex:<?pphp
+	  	   #[Author("Roni Sommerfeld")]
+	  	
+	  	  class Book{
+	  	   #[Title("PHP8:CookBook")]
+	  	    public string $title;
+	  	
+	  	    #[Description("This book explores what's new in PHP 8.")]
+	  	    public function myFirstFunction(){
+	  	     //..
+	  	    }
+	  	  }
+	   -> Match operator:
+	   	- is a flow control feature that lets you match an expression to multiple options more concisely and securely than using the switch structure.
+			   	ex:<?php
+			   	$dayOfWeek = 'Monday';
+			   	
+			   	switch($dayOfWeek){
+				   	case'Monday':
+				  	case 'Tuesday':
+				  		echo "weekday";
+				  		break;
+				  	case 'Saturday':
+				  	case 'Sunday':
+					  	echo "Weekend";
+				  		break;
+				  	default:
+			  			echo "other day";
+	  			}
+	  			 //Using match operator in php8
+	  			 echo match($dayOfWeek){
+	  			 	'Monday','Tuesday' => "Weekday",
+	  			 	'Saturday','Sunday' => "Weekend",
+	  			 	default => "Other day"
+	  			};
+	  			
+	    -> New nullsafe operator:
+	    	- it lets you call methods on objects that might be null without having to  explicitly check for nullability.
+			    	ex:<?php
+			    	class Person{
+			    	  public ?Address $address;
+			    	  
+			    	  public function getStreet(){
+			    	   return $this->address?->street ?? "unknown address>>";
+			    	   }
+			    	 }
+			    	 
+			    	 $person = new Person();
+			    	 echo $person->getStreet(); //o-p:unknown address.
+	    	 
+	    -> Enumerations (Enums):
+	    	- they are a way to create a data type that can have one of several predefined values.This is especially useful for coding a set
+	    	of related values where you want to ensure that only valid values are used.
+			    	ex:<?php
+			    	enum Weekday{
+			    	case SUNDAY;
+			    	case MONDAY;
+			    	case TUESDAY;
+			    	case WEDNESDAY;
+			    	case THURSDAY;
+			    	case FRIDAY;
+			    	case SATURDAY;
+			    	}
+			    	$day = Weekday::TUESDAY;
+			    	
+			    	if($day === Weekday::SUNDAY || $day === Weekday::SATURDAY){
+			    	echo "Weekend";
+			    	}else{
+			    	echo "Weekday";
+	    			}
+	    	
+	    -> Fibers:
+	    	- are a great additiob in php8.1, offering the ability to write asynchronous code synchronously.This allows php to better handle
+	    	I/O intensive tasks without blocking other parts of the code form executing.
+			    	ex:<?php
+			    	function processData(){
+			    	// I/O intensive operation simulation
+			    	usleep(2000);	
+			    	yeild "processed data";
+			    	}
+			    	
+			    	$fiber = processedData();
+			    	echo $fiber->current(); //o-p:processed data
+   
+Fundamentals:
+	Syntax: refers to the set of rules that define how programs written in that langauge should be structured.
+		- Allows programmers to write programs that the machine can understand, interpret and execute.
+   	
+	Structure of PHP:
+   		- start with '<?php'  and ends with '?>' ,in b/w these tags you can place text,HTML tags or anything you would like to see in web browser.
+   	
+		   	<?php
+				echo "Hello, World!";   //echo is php's contruct that produce o/p and use the double quote ( " " )
+   			?>				cause its possible to concatinate var and strings.
+   		
+   	Note: in previous versions closing tag(?>) is necessory but after the v8.X not compulsory.It avoids now extra whitespace/newlines end of the file
+   	,which can cause errors like Cannot modify header info-headers already sent.
+			   	
+			 <?php
+			   	echo "Hello, World!"; //This is an intruction
+			   //No closing tag here
+   	
+	Single and multi-line comments:// or # for single line,
+	 /* for
+	  * multi-line
+   	  */ comments
+   								   
+   	Variable and Data types:
+   	- variables are one of the pillars of programming. They are used to store information that can be used and
+   	manipulated throughout your code.
+   	
+   	- data types are: 
+   		Integers -> represent +ve and -ve numbers with no fractional part.
+   		Floatin-point -> used to real numbers with a fractional part.and use var like decimal notation, -ve as well as +ve. 
+   		Strings -> sequence of alphanumaric character.using single or double quotes.
+   		Arrays -> are data structure that can store multiple values in a single variable.using squre[separete,by,comma] brackets.
+   		Booleans -> a logical value true or false. 
+   		Objects -> are instance of classes,which are more complex data structures that contain properties and methods.create it by using 'new' keyword.
+   			ex:<?php 
+   			$object = new stdClass(); //an object
+   			
+   			Note: stdClass() is a predefined class in php that is used to create generic objects without needing to declare a custom class. It's a base
+   			class that provides a simple container for storing properties and their values.
+
+   	Defining and declaring Variables: 
+   	- variable defined with dollar sign($) follwed by the variable name.like '$name' and is case sensitive.
+   		
+   	Type conversion:
+   	- this allows us to change the type of a variable so that we can manipulate it or perform specific operations according to our needs.
+   	2 ways
+   		i. Type conversion functions:most common is intval(), floatval(), and strval().
+   			ex:$number = intval("123");
+   	       ii. Casting syntax: casting is more concise out by placing the desired type in parentheses before the value we want to convert.
+   	       		ex:$number = (int) "123";
+   	       		
+   	Global and Local variable:
+   	- Global are declared in ouside of any function and are accessable throughout the php script.
+   	- Local variable can access within the function they are declared.
+   	
+   	Variable types:
+   	- v8.x have the ability to type class properties and function parameters, this allows declaring the type of variable that belongs to a class
+   	or is expected as an argument in a function.This helps ensure that the var is always of the expected type, prevent type error.
+   	ex:<?php
+   	class Author{
+   	public int $id;
+   	public string $name;}
+   	$user = new Author();
+   	$user->if=1;$user->name="nk";
+   	
+   	Predefined variables:
+   	- it is very useful for getting information about the runtime environment,the state of php or the user.
+	   	 
+	   	 i. _SERVER: the super global variable $_SERVER is an array that contains information about headers,paths, and script locations.
+			   	 ex:<?php
+			   	 echo $_SERVER['PHP_SELF'];//myfile.php
+			   	 echo $_SERVER['SERVER_NAME'];//localhost
+			   	 echo $_SERVER['REQUEST_METHOD'];//GET
+			   	 echo $_SERVER['HTTP_HOST'];//localhost
+			   	 echo $_SERVER['HTTP_USER_AGENT'];//Mozilla/5.0 (windows NT..)
+			   	 echo $_SERVER['SCRIPT_NAME'];//myfile.php
+	   	 
+	   	 ii. _POST: used to collect data submitted by an HTML form via the POST method.
+	   	 - When a form is submitted using the POST method, the form data is sent in the body of the HTTP request,making it invisible in the
+	   	 browsers URL. POST has no limitation on the size of data to be sent, making it suitable for sending large amounts of data.
+	   	 - we can access the post method using $_POST super global var, which is an associative array.The array keys in the form field names,
+	   	 and the array values are the data entered into those fields.
+			   	 ex:<?php
+			   	 if($_SERVER['REQUEST_METHOD']=='POST'){
+			   	 $name = $_POST['name'];
+			   	 echo "Hello, $name";}
+			   	 
+			   	 <form method='post' action="<?php echo $_SERVER['PHP_SELF'];?>">
+			   	 Name:<input type="text" name="name">
+			   	 <input type="submit">
+	   	 		 </form>
+	   	 
+	   	 Note: PHP is a server side programming lang, this means that the php code runs on the web server not the user's browser.When a user req,
+	   	 a page that contains php code , the server processes the php code and generates HTML.This HTML is then sent back to the usr's browser to display.
+	   	 
+	   	 iii. _GET: used to collect data submitted by an html form via the GET method.like $_GET,$_POST.unlike $_POST ,the data sent via the GET method
+	   	 is appended to the http request url and is visible in the browser.This can be useful for things like tagging pages with certian parameters in the\
+	   	 url,but it also means you should not use GET to send sensitive data like passwords.
+	   	 - imp diff b/w GET and POST is GET has a limit on the size of data that can be sent. while POST can send large data.
+			   	ex:<?php
+			   	if($_SERVER["REQUEST_METHOD"]=='GET'){
+			   	$name = $_GET['name'];
+			   	echo "HEllo, $name";
+			   	}?>
+			   	<form method="get" action="<?php echo $_SERVER['PHP_SELF'];?>">
+			   	Name:<input type="text" name="name">
+			   	 <input type="submit">
+			   	 </form>
+	   	 
+   	 	iv. _COOKIE: used to access cookie data. Cookies are small data files that are sent by the server and stored in the user's broweser.
+   	 	- They are mainly used to maintain the application state b/w diff HTTP requests. f.ex. they can be used to remember whether a user is
+   	 	logged in, to store user preferences,or to track user behavior  for analysis purpose.
+   	 	- each cookie has a name and a value, and you can access a cookies value in php using $_COOKIE['cookie_name'].it also have an expiration 
+   	 	date, after which they are automatically deleted.
+   	 	- If you do not set an expiration date when creating a cookie, it will be deleted when usr close the browser.
+		   	 	ex:<?php  $cookie_name = 'user_auth';
+		   	 	$cookie_value = 'naveen kum';
+		   	 	setcookie($cookie_name, $cookie_value, time() + (86400*30),"/"); //86400 = 1 day
+		   	 	if(!isset($_COOKIE[$cookie_name])){
+		   	 	echo "cookie named"'.$cookie_name.'"is not set!";
+		   	 	}else{ echo "cookie "'.$cookie_name.'"is set!<br>";
+		   	 	echo "value is:".$_COOKIE[$cookie_name];}
+		   	 	
+   	 	v. _SESSION: used to store session information. A session is way to store information(in var) to be used across multiple pages.
+   	 	- unlike cookie, the info is not stored on the usrs computer,but on the server.
+   	 	- The session is started with the session_start() function, and the session data is stored in an associative array.
+   	 	- Sessions are useful for maintaining applocations state b/w diff http req. for ex, they can be used to track a usrs login so that
+   	 	the usr can navigate b/w diff pages on the site without having to log in again on each page.
+		   	 	ex:<?php session_start();  //strt the session
+		   	 	//define session vars
+		   	 	$_SESSION['username' = 'codex';
+		   	 	$_SESSION['email'] = 'nk@tech.md';
+		   	 	//access session vars
+		   	 	echo "welcome".$_SESSION['username'].".ur email is".$_SESSION['email'].".";
+   	 	
+   	 	note: session vars are stored on the server until the session is explicitly terminated with session_destroy(), or until the
+   	 	session times out,which typically occurs when the user close the  browser or after a period of inactivity.
+   	
+   	Operators and expressions:
+   	- Operators are fundamental in any programming lang.
+   		i. Arithmetic Oper:are used to perform common mathemaatical operations.Addition(+), Subtraction(-), Multiplication(*), Division(/),
+   		Modulus(%) and Exponentiation(**).
+   		
+   	       ii. COmaprison Oper:Equals(==)[reagrdless of datatype], Identical(===)[take account of datatype], NotEqual(!=),NotIdentical(!==)
+   	       [account of datatype also],lessThan(<),GreaterThan(>),LessThanEqual(<=),GreaterThanEqual(>=).
+   	       
+   	      iii. Logical Oper: and(&&), or(||) , xor[ return true if exactly one of the condition true], not(!).
+   	      
+   	      	Note: instead of && or || ,it is possible to use the words 'and' / 'or'.The symbols(&&, ||) have the highest priority than the word('and', 'or').
+   	      
+   	      iv. Concatenation oper:which aims to join two or more strings together, this use the dot(.) operator for concatenation.
+   	      ex: $name = "hello" . "world!";
+   	      
+   	      - PHP also supports assignment concatenation operator(.=), which appends one string to the end of another.
+   	      ex:$greeting="hello";  $greeting .= "World!"; //hello World!
+   	      
+   	      - PHP also supports string interpolation, which means you can include variables directly inside a string if it is enclosed in double quotes.
+   	      ex:$name = "world";  echo "Hello ,$name!";  //Hello ,World!
+   	          note:String interpolation needs to use double quotes, otherwise not works.
+   	          
+   	      v. Operator Precedence:if an expression contains more than one operator precedence determines how those operators are grouped.
+   	      ex: echo 1 + 2 * 3; //o-p:7 , not 9 beacuse * has a higher precedence than addition.
+   	      order=> () -> ** -> *,/[left to right] -> +,-[left to right]
+   	        
+   	Control structure:
+   	- if, else and switch
+   	 
+   		i. if/else: if the condition true if block executes otherwise else part.
+   		if(condtion){//
+   		}else{
+   		//
+   		}
+   		
+   		ii.Switch:select one of many blocks of code to be executed.
+   		switch(option){
+   		case 'case1': //
+   		break;
+   		case 'case2': //
+   		break;
+   		default:
+   		 break;}
+   		 
+   		iii. Ternary and Null coalescing oper(??): Ternary is concise way to write an if-else statement.
+   		- Null coalescing ?? used to check whether a variable is null, if it is,it returns the value of the operand on the right, otherwise value of the var.
+   		ex:echo $weather == "sunny" ? "lets go beach" : 'lets stay home'; //ternary operator condition ? true : false
+   		//assume that weather may not be set
+   		$weather = $weather ?? "unknown";
+   		
+   		iv. Match expression:v8.x introduces, a powerful and concise addition to the lang.it is improved version of switch.match strict equality for comaprison.
+   		ex:echo match($weather){
+   		"sunny" => "lets go beach",
+   		"rainy" => "lets go home",
+   		default => "lets see what the day brings",
+   		};
+   		
+   	Loop structures: used to execute a block of code repeatedly.
+   		i. For: use to know how exactly how many times to run. ex: for(initialization; condition ; update /incre/decrement){}
+   		ii.while: use to run when certain conditon true if that condition is false that time it stops. ex:while($i=0 < 5){}
+   		ii.do-while:the condition check is done at the end of the loop.run atleast one time even if the constion is false.
+   		ex: do { echo $i; $i++;} while( $i < 5 );
+   		iv. foreach: is more advanced loop, widely used for traversing arrays and objects.
+   	
+   	Functions: it is reusable blocks of code that perform a specific task.
+		   	ex: function funName(parameters): return-datatype{// code }
+		   	echo funName(pass);
+   	
+   	Procedures: it is a simply a function that does not include a return statement.when developing a system, there are situations where
+   	we need to perform calculations or actions that are repetative in diff parts of the system.
+		   	ex:<?php function rectangleArea(float $length, float $width):void{
+		   	$area = $legth * $width;
+		   	echo "The area of the rectangle is:$area";}
+		   	rectangleArea(5.5, 3.2);
+   	
+   	New Feature :Named Arguments, union types, attributes
+   	
+   	i. Named Arguments: it improves code readability and robustness.This allows us to pass values to a function based on the name of the 
+   	parameters instead of their order.usefull for many parameters or default parameters.
+   	- it makes code more self-explanetory ,as the parameter name provides clear context for the value being passed.
+		   	ex:function makeCoffee(string $type="cappuccino", int $sugar=0, bool $milk=true){} 
+		   	 makeCoffee("cappuccino", 0 , false); //before the v7.x and previous.
+		   	 makeCoffee(milk:false); //in the after v8.x
+		   	 
+		   	 ex: function describeAnimal(string $name, string $type){
+		   	 return "$name is a $type.";}
+		   	 echo describeAnimal(type:"cat", name:"meow");// o/p:"moew is a cat."
+   	 
+   	 Note: Why was the $ symbol not used in the word milk when calling the makeCoffee function?
+   	 The $ symbol is only used to denote variables ,but when we are using named arguments, we are referring to the parametername, not a
+   	 variable. therefore , in the ex.. cited above, $ is not used before the word milk.
+   	
+   	ii. Union types: it allows a datatype or variable to contain several diff types. alloeing functions to accept a wide range of input.
+   	use the pipe(|) operator to separate multiple allowed types.if you declare a union type,php considers null to be diff type.
+		   	ex:function getDataType(int|float|string $data):string{
+		   	return gettype($data);}
+		   	echo getDataType("hello");// o/p:string
+		   	echo getDataType(123);// o/p:integer
+		   	echo getDataType(123.45);// o/p:double
+   	
+   	iii. Attributes: also known as annotations in other languages, they allow adding structured metadata to classes,methods, functions, 
+   	properties, parameters and class contastants, without affecting the behavior of the code.
+   	
+	   	- It provide a way to associate non-functional metadat with code elements.
+	   	- in prior php8, devlprs often used DocBlocks(special comments) to add this type metadata.This has limitations, such as lack of structure
+	   	and the need for string parsing to retrive metadata.DocBlocks are comments, they are not natively supported by php.
+	   	- Attributes,arre built inot the lang. and can be retreived and analyzed in a structured way. defined in #[Attribute], where attribues is 
+	   	the name of the attribute. The atttribute name must be a class you defined, and you can pass args to the attribute just as you wouod a class.
+   		
+   		ex:#[Description("This function returns the descriptiion of an animal.")]
+   		function describeAnimal(string $name, string $type){
+   		return "$name is a $type.";}
+   		
+	   	ways that attributes used
+	   	-> ROuting frameworks: in modern frameworks, routes can be defined directly in controllers using attributes.
+		   	ex: class myController{ 
+		   	#[Route('GET', '/users/{id}']
+		   	public function getUser(int $id){ //
+		   	} }
+	   	
+	   	-> Object-relational mappers(ORMs): you can use attributes to map object properties to column in a database.This can use attributes
+	   	to macp object properties to columns in a database. This can significantly simplify model code and make relationships b/w enties clearer.
+		   	ex:class Person{ #[Column('id', 'integer')]
+		   	private $id;
+		   	
+		   	#[Column('name', 'string')]
+   			private $name;}
+   			
+   		-> API documentation: In REST or GraphQL APIs, attributes can be used to add metadata about endpoints, such as description
+   		parameters and response format.this can be used to automatically generate API documentation or interactive user interfaces 
+   		for exploring the API.
+	   		ex: class myController{
+	   		#[API_Endpoint('GET', '/users/{id}', descrtpition:'Fetch a user by ID')]
+	   		public function getUser($id){//}}
+	   		
+	Note:Attributes in v8 are not designed to completely replace comments but they offer a new way to add metadata to your code in a more
+	structured way.COmments and code documentation are still extremely useful for providing details information about what a class, function
+	or method does, how it should be used and what kind of parameters it accepts or returns.'
+   		
+Functions
+   	- function is defined using the function keyword, followed by unique function-name.
+   	syntax: function function-name(){ // code }
+   	
+   	tips:
+   		- clarity and precision: The name of a function should clearly state what the function does.
+   		- Avoid abbtrevations: it can make code more difficult to understand, especially for someone unfamilar with the code. it is best to use full, descriptive names.
+   		- Use camelCase or snake_case: use camelCase like myFunction() or snake_case like my_function().
+   		- Verbs for functions: functions perform actions, it is good practice to use verbs or phrasal verbs to name functions.like getUsername()..
+   		- Avoid reserved keywords: dont use function keywords, this cause synatx errors.
+   		- Avoid numbers: avoid using numbers in function names, makes sure the number is at the end if the name and not in beginning.
+   		- Avoid very long names: while clarity is important, an extreamly long function name can make code difficult to read.
+   		- Consistency: choose a nameing standard and follow it consistently throughout the code.
+   		
+   	Note: if we have the file functions.php of arithmetic operations, for other file index.php we can import it.like
+   	include 'functions.php';
+   	echo sumInt(1,2); // o/p:3;
+   	
+	   	- include: will issue a warning but the script will continue to run.php also provides include_once();
+	   	ex:include_once 'functions.php';
+	   	include_once 'functions.php'; //no error is issued and the file is not re-added.
+	   	
+   		- require: will throw a fatal error and stop script execution.php also has the require_once();
+   	
+   	Note: there are much more efficient ways to import php file into real projects, using the autoload feature of php.
+   	
+   	  -> Variadic functions:also known as variable argument functions,are a very useful feature, allow a function to accept an arbitary number
+   	  of arguments.This can be particularly useful in where the number of arguments to a function is not unknown in advance.
+   	
+	   	syntax: use three dots(...) before the name of the last parameter in the function declarations.this last parameter will then became an array
+	   	containing all the additional args that were passed to the function.
+	   	
+	   	ex: function myVariadicFunction(string ...$args):void{
+	   	foreach($args as $arg){ echo $arg."\n"; }
+	   	}
+	   	myVariadicFUnction('hello','world','!');
+	   	
+	   	Note: Variadic args used in the function will always be an array, therefore the definition we make of the args is for the type of value
+	   	it will have and not the type of args itself.
+   	
+   	-> Strict types: The declare(strict_types=1); in php7+ allows you to force values to be of the exact type expected called strict typing.
+   	- without this declaration,php attempts to convert types intelligently, which is called weak typing.
+	   	 ex: declare(strict_types=1);
+	   	 function add(int $a, int $b): int{
+	   	 return $a + $b;}
+	   	 echo add("1","2"); //Error ! strings can't be converted to integers automatically in strict mode.
+   	 
+   	 -> Nullable types: v8.x is introduced, allowing you to indicate that a function's return value or parameter value can be of a certain
+   	 type or null. can do this by placing a (?) before the type pf name.
+	   	 ex: function getSquare(?int $number): ?int{
+	   	 if($number === null){
+	   	 return null;} else{ return $number ** 2; }}
+	   	 echo getSquare(4); //16
+	   	 echo getSquare(null); //nothing is printed.
+   	 
+   	 -> Named arguments and attributes in functions:
+   	 use 2 resources:
+   	 	i. Named Args:allows you to specify arguments by name instead of by order, which can increase code readability.
+	   	 	ex: function describeAnimal( string $name, string $type){
+	   	 	return "$name is a $type";}
+	   	 	echo describeAnimal(type:"cat", name:"neow"); //meow is cat
+   	 	
+   	 	ii. Attributes: allows you to add metadata to classe, methods, functions, properties,parameters and class constants.
+	   	 	ex:#[Description("This function returns the description of an animal.")]
+	   	 	function describeAnimal( string $name, string $type){
+	   	 	return "$name is a $type";}
+   	 	
+   	 -> Arguments by value and by reference: 2 fundamental ways to pass arguments to a function:by value and by references.
+   	 - the key difference b/w the 2 is that passing by value creates a cpoy of the value in memory for the function to use.
+   	 - while passing by reference passes the actual memory address of the value, allowing the function to modify the original value.
+   	 
+   	 	- Value args:the default is to pass args by value.this means that when you pass a variable to a function,php creates a copy of that
+   	 	variables value fornthe function to use.if the function modifies the value, the original variable will not be affected.
+   	 	ex:function addOne(int $sum): int{
+   	 	$num += 1;
+   	 	return $sum;}
+   	 	$originalNum = 5;    // o/p:5
+   	 	$newNum = addOne($originalNum);// o/p:6
+   	 	
+   	 	- Args by reference:in some cases, ypu might want a function to be able to modify the original value of the variable.using prefix &.
+   	 	ex: function addOne(int &$num): int{
+   	 	$num += 1;
+   	 	return $num;
+   	 	}
+   	 	$originalNum = 5;    // o/p:6
+   	 	$newNum = addOne($originalNum);// o/p:6
+   	 	
+   	 -> New args type: mixed ,union type:
+   	 - we have an args type that can facilitate multiple declarations. one such feature is mixed type, which indicates that an args can be of any type.
+   	 	ex: function foo(mixed $bar): mixed{//.. }
+   	 - with mixed type , we define both the input args and the return of the function,which can be any type.
+   	 
+   	 - Union types allows specifying that an args can be one of several different types.
+	   	 ex:function combine(int|string $val1, int|string $val2): int|string{
+	   	 return $ val . $val2;}
+	   	 echo combine('Hello,' , 'world!');  // o/p:hello world
+	   	 echo combine(1,2); // o/p:12;
+   	 
+   	 Note:combine function is not adding,but rather concatenating the 2 vals, whether integers or strings. these features make your code more secure
+   	  and self-documenting, since anyone reading the code can easily understand what types of vals a function expects.
+   	  
+   	 -> Anonymous function, closures, and arrow functions:
+   	 - Anonymous function: as name implies,are functions without a specified name.They are useful when you need a simple,single-use function that
+   	 you will not need to reuse elsewhere.
+	   	 ex:$sayHello = function($name){
+	   	 return "hello, $name";};
+	   	 echo $sayHello("roni"); //Hello roni
+   	 
+   	 -> Closures: it is like packages that capture variables from the context where they were created, to use them later,even if that original
+   	 context has already disappeared.This lets you remember or preserve a state.
+   	 ex:function counter(): Closure{
+	   	 $count=0;
+	   	 return function() use (&$count){
+	   	 return ++$count;}; }
+	   	 $counter=counter();
+	   	 echo $counter(); // output1
+	   	 echo $counter(); //output2
+   	 
+   	 Note:Context variable, in the sense discussed earlier,refer to variables that are avialable within the context or scope where a function,
+   	 closure, or other code routine is executing.
+   	 
+   	 -> Arrow functions:php v7.4 has introduced arrow functions, which is a shorter syntax for anonymous funtions.Arrow functions also automatically
+   	 capture variables from the parent scope, making using closures easier and cleaner.
+	   	 ex:$factor = 10;\
+	   	 $multiply = fn($number) => $number * $factor;
+   	 	 echo $multiply(5); //output 50
+   	 - arrow function is defined with the 'fn' keyword, followed by the parameters in parentheses ($number) and the body of the 
+   	 function after the '=>' operator.
+	   	 ex: $numbers=[1,2,3,4,5];\
+	   	 $odds = array_filter($numbers, fn($number) => $number % 2 == 1);
+	   	 print_r($odds); //[1,3,5]
+   	 
+   	 -> Native functions in php:the native functions cover a variety of categories, from string manipulation and math to array manipulation,
+   	 file manipulation and more.
+   	 
+   String Manipulation
+   	-> cut part of string:the substr() function is used to cut part of a string, where we need to reduce a part of the string.
+	   	ex:$greeting = "hello, world!";
+	   	$partial=substr($greeting, 0,5); //hello
+	   	$partial=substr($greeting, o,-1); //removes the last character o-p as hello, world
+   	
+   	->Replace part of a string:change a word or value in a string from str_replace() need 3 parameters.
+	   	ex:$greeting = "hello, world!";
+	   	$newGreeting=str_replace("world", "php", $greeting); //hello, php
+   	
+   	-> Count number of bytes in a string:strlen() function is one of php's most common string functions.it is used to get the length of a 
+   	string, that is the number of bytes in a string[only for the ASCII characters only].
+   	
+   	Note: strlen() counts bytes, not characters.this means that if the string contains multiple character( character consist more than one byte)
+   	the result might not be what you expect.
+   	- to get the length of a string in terms of character,not bytes you should use the mb_strlen() function, providing the appropriate
+   	character encoding.
+   		 ex:$text="hello, php!"
+	   	 $length=strlen($text);
+	   	 echo $length; //11
+   	 
+   	 -> case conversions:strings to uppercase and lowercase.
+   	 - strtolower();
+   	 - strtoupper();
+   	 - ucfirst(); //capitalize
+   	 - ucwords(); // capitalize first letter of each word
+   	 
+   	 -> string comaprison: strcmp() function used to compare 2 strings and returns an integer.strcmp is case sensitive.
+  		- less than 0 if the 1st string is less than the 2nd string(that is appears before alphabetically).
+  		- Zero if the 2 string are equal.
+  		- Greater than zero if the 1st string is greater than the second string(that is it appears later in alphabetical order).
+  		ex: echo strcmp('hello', 'Hello'); //returns a negative number
+  		
+  	-> Search in strings: strstr() function is used to search for a substring within a string.
+  		ex: echo strstr('Hello World!','World');; //returns 'World!'
+  	
+  	-> Position search in strings: strpos() function is used to find the position of the 1st occurrence of a substring in a string.[zero positioned]
+  		ex:echo strpos('Hello World!', 'World'); // returns 6 [count start from pos 0]
+  	
+  	-> String formatting:it is essential part, it allows you to present data in a readable and useful way.
+  		i. printf(): is used to print a formatted string. it returns the number of characters in the final string.you can use different formats
+  		specifies to format numbers(%d),strings(%s),charcters(%s) and other types of data.
+  		ex:$name = "roni";
+  		$age = 34;
+  		printf("Hello, %s. you are %d years old.\n",$name,$age);// hello roni you are 34 years old.
+  		
+  		ii. sprintf(): it is similar to printf(), but instead of printing the formatted string, it returns the formatted string.useful store the result.
+  		ex:$name = "roni";
+  		$age = 34;
+  		$phrase = sprintf("Hello, %s. you are %d years old.\n",$name,$age);
+  		echo $phrase;  // hello roni you are 34 years old.
+  		
+  		types of format specifiers:
+  		%s for string,			  	 %d for Integer(base 10),			    %b for integer as binary(base 2), 
+  		%o for integer as octal(base 8),  	 %x for integer as hexadecimal(base 16, lowercase)  %X for integer as hexadecimal(base16, uppercase), 
+  		%f for floating point(decimal number),   %e for scientific notation(lower case:e), 	    %E for SN(uppercase:E),
+  		%c for char with ASCII value in the args, %u for unsigned integer(base 10),  		    %% for literal percentage(%);
+  		
+  		iii. number_format(): used for formatting numbers.helpfull with number in thousands.
+  		ex:$num = 1234567.890;
+  		echo number_format($num,2,',' , '.');//prints1,234,567.89 europian style.
+  		
+  		iv. date(): powerful function for manipulating dates and times.
+  		ex:echo date('Y-m-d H:i:s'); //in YYYY-MM-DD HH:MM:SS;
+  		WHERE: 	d: day of the month with 2digits, from 01-31.
+	  		D: 1st 3 letters of the day of the week in english
+	  		j: day of the month without leading zeros,from 1-31;
+	  		l: (lowercase L) complete day of the week in english.
+	  		N: numarical representation of the day of the week, according to the ISO-8601 standard(1 for monday,7 for sunday).
+	  		w: numarical representation of the day of the week, from o for sunday to 6 for saturday.
+	  		z: the day if the year , from 0-365.
+	  		W: week number of the year,acc to the ISO-8601 standard.
+	  		F: Full month name in english.
+  			m: Numarical repr. of month with 2 digits, from 01 for jan -12 for dec
+  			M: first 3 letters of the name of the month.
+  			n: Numarical rep of the month wihout leading zeros, form 1 for jan -12 for dec
+  			Y: 4 digit repr. of the year
+  			y: 2 digit og year
+  			g: repr. of 12 hrs of the day without leading zeros, from 1-12
+  			G: 24 repre. -- || -- 0-23
+  			h: rep. of 12 hrs ,2 digits, from 01-12
+  			H: rep. 12 hrs,2 digit, from 00-23
+  			i: minutes with 2dig from 00-59
+  			s: 2 dig secs, from 00-59
+  			u: microsecs
+  			e: timezone identifier
+  			I: (cap i) whether the date is in daylight saving time(1) or not(0).
+  			O: time zone offset from Greenwich Mean Time(GMT),in hrs
+  			Q: time zone offset from gmt, in hrs and mins separed by colons
+  			T: abbrevations for time zone
+  			c: date and time in iso-8601 format
+  			r: date and time in RFC 2822 format
+  			U: the unix timestamp
+  			
+  		-> DateTime class:
+  			ex: echo(new DateTime())->format(Y-m-d');
+  	
+  		-> Multibyte functions: used to manipulate strings that contain multibyte characters, such as unicode characters.
+  		- represent more than one byte.They have a larger character set than latin alphabet, such as japanese,chines and korean.
+  		- it is also relevent for working with emojis and certain special chars in any lang.
+  		- multibyte function presented start with 'mb_'.
+	  		ex: $string = "i love-symbol php";
+	  		echo strlen($string);//return 9
+	  		echo mb_strlen($string, 'UTF-8'); //returns 7
+	  		// heart character(heart-symbol) is multibyte char, strlen() returns 9 cuase counting bytes,not chars
+	  		//but mb_strlen() returns 7 cause it is counting chars and considers the heart as a single chars.
+	  		
+  		-> New String functions:for manipulating strings that make programmer's lives much easier.
+  			
+  			i. str_contains():checks whether a string contains another string.it returns true if the target string is found within
+  			the source string, otherwise returns false.
+		  			ex: $sentance = "The quick brown fox jumps over the lazy dog";
+		  			if(str_contains($sentance, 'fox')){
+		  			echo " 'fox' was found";
+		  			}else{ echo " "fox' not found";}
+  			
+  			ii. str_starts_with():if a string start with another string. true for start with otherwise false.
+		  			ex: $filename = "example.txt";
+		  			if(str_starts_with($filename, 'example')){
+		  			echo " 'the filename starts with 'example' ";
+		  			}else{ echo " 'the filename does not start' "; }
+  			
+  			iii. str_ends_with():
+  					ex: $filename = "example.txt";
+		  			if(str_ends_with($filename, '.txt')){
+		  			echo " 'the filename ends with '.txt' ";
+		  			}else{ echo " 'the filename does not end' "; }
+  			
+  	
+   JIT(Just-in-Time):
+  	- JIT is an optimization technique that translates php bytecode into native machine code at runtime.The main purpose od jit is to
+  	speed up the execution of php code,thus increasing the overall performance of applications.
+  	- JIT is a technique used to improve the performance of computer programs by translating frequently used parts into special instructions 
+  	that the computer can execute more quickly.this results in a faster execution time and more efficient program.
+  	- JIT compiling php bytecode into native machine code that can be executed directly by the cpu, eliminating the need to interpret the bytecode
+  	each time the code is executed.
+  	- in some cases jit less noticeable like waiting for I/O(file reading, database quries, network req.)
+  
+  Forms, Sessions and Cookies
+  	Forms Data: Form processing is an essential part of the web development,allowing users to interact with an applications or website.
+  	
+  	Forms: are an effective way to collect data such as conact info, registration data or users preferences, login and other necessary data.
+	  	- it's provide a structure that allows developers to create user-friendly and interactive user interfaces.
+	  	- processing forms means taking the info provided in the form and doing something with it.$_GET and $_POST are most common used types in the forms.
+	  	- the data is accessed through array keys of the global vars $_GET or $_POST.
+		  	ex: //Suppose we have a form field named "name"
+		  	$name = $_POST["name"];
+  	
+  	Forms in HTML:
+		  	<html lang="en">
+			  	<head> 
+			  		<meta charset="utf-8">
+			  		<title> example<title> 	
+		  		</head>
+		  		<body>
+		  			<form method="post" action="process.php">
+		  				<label for="name">Name:</label>
+		  				<input type="text" id="name" name="name"><br>
+		  				
+		  				<label for="email">Email:</label>
+		  				<input type="email" id="email" name="email"><br>
+		  				
+		  				<button type="submit" value="Enviar">submit</button>
+		  			</form>
+		  		</body>
+		  	</html>
+		  	
+  	Receiving form data in php: atfer a user fills out a form and clicks the submit button, the form data is sent to the server for processing.
+  	ex: <?php
+  	if ($_SERVER["REQUEST_METHOD"] == "POST"){
+  	   $name = $_POST['name'];
+  	   $email = $_POST['email'];
+  	   // Now you can use $name and $email vars in code
+  	 }
+  	 
+  	Form data validation:it is essential step in ensuring that the data received matches the expected type and format.Validation can help protect
+  	your application against malicious attacks and ensure that your php script work correctly.
+  	
+  		- filter_var(): function used to filter and validate data. has 2 main args, the value and type of filter you want to apply.
+  		ex: $email = "ex@exam.com";
+  		if( !filter_var( $email, FILTER_VALIDATE_EMAIL)) { //the FILTER_VALIDATE_EMAIL type to validate whether the email valid or not.
+  		echo " inavalid email";
+  		} else{
+  		echo "valid email";}
+  		
+  		- filter_input(): function is similar to filter_var(), but it is used to get a specific input value and apply a filter to it.
+  		 this function useful to get  and clear the form data in one go.
+  		 ex: $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL)){ //filter_input takes thevalue that is coming from POST method and removes any different characters that the var my have referring to emial.
+  		 if (!email){
+  		  echo "email required";
+  		 } elseif(! filter_var($email, FILTER_VALIDATE_EMAIL)){
+  		  echo " invalid email";
+  		 } else{ ecgo "valid email";
+  		 }
+  		
+  		- filter_var_array(): function used to apply the same filter or different filters to multiple values at once.it's used when have a large values need to be filtered 
+  		and need not be call filter_var() or filter_input() multiple times.
+  		ex: $data = array(
+  			'email' => $_POST['email'],
+  			'age' => $_POST['age'] );
+  		    $filters = array(
+  			'email' => FILTER_SANITIZE_EMAIL,
+  			'age' => FILTER_SANITIZE_NUMBER_INT );
+  			
+  			$cleaned_data = filter_var_array($data, $filters);
+  			
+  	Datatypes for validations:
+  		someof the validations most used
+  		
+  		- htmlspecialchars: in v8.0, the FILTER_SANITIZE_STRING datatype was discontinued, passing the recommendation to use the htmlspecialchars function
+  		to handle strings that may contain HTML tags.
+  		
+  		- FILTER_VALIDATE_INT: this checks if the provided value is an integer.
+  		
+  		- FILTER_VALIDATE_FLOAT: checks the value floating point(decimal) number.
+  		
+  		- FILTER_VALIDATE_IP: this checks if the provided value is a valid IP address(IPv4 or IPv6)
+  		
+  		- FILTER_VALIDATE_URL: this checks if the provided value is a valid URL.
+  		
+  		Note: server-side validation is essential, even if performing client-side validation. client-side validation can be easily bypassed, so never
+  		rely on it alone to ensure security and data integrity.
+  		
+  	Forms of files:
+  		working with files is common feature, in php super global $_FILES, which allows to access files submitted through an HTML form.
+  		
+  		- structure of a file form:
+	  		ex: <form acton="upload.php" method="post" enctype="multipart/form-data">  //enctype="multipart/form-data" atrribute that to indicate the form will submit binary data(in this case, a file).
+	  	
+	  			<input type="file" name="filetoUpload" id="filetoUpload">
+	  			<input type="submit" value="UploadFile" name="submit">
+	  		</form>
+	  		
+	  	      	upload.php
+	  		  <?php
+	  		  if($_SERVER['REQUEST_METHOD"] == 'POST'){
+	  		  //Checks if the file was uploaded
+	  		  if(isset($_FILES['filetoUpload']) && $_FILES['filetoUpload']['error'] == 0){
+	  		  	$uploadFile = $_FILES['filetoUpload'];
+	  		  	echo 'Original file name:' . $uploadedFile['name'] . '<br>';
+	  		  	echo 'FIleType: ' . $uploadedFile['type'] . '<br>';
+	  		  	echo 'FIle size: ' . $uploadedFile['size'] . '<br>';
+	  		  	echo 'temporary file name on server:' . $uploadedFile['tmp_name'] . '<br>';
+	  		  	} else{
+	  		  	 echo " no files uploaded.<br>';}}
+  		   
+  		   - in the above example the $_FILES super global is used to access info about the uploaded file.
+  		   
+  		   notes:if it id possible to use the GET method for uuploading, the answer is no, you can't upload files using the GET method.GET is an
+  		   HTTP method intended for data retrieval and does not support sending a message body, which is required for file uploads.
+  		   
+  		- Storing and manipulating files on the php server: after receiving file submitted via a form, its common that you want to store it permanently
+  		on the server. Uploaded files are initially stores in a temporary directory on the server and unless moved to permanent location will be deleted
+  		when php script finishes running.
+  		 * to move an uploaded file to a permanent location,use php move_uploaded_file() function, it takes 2 args, the path to temp file and the path
+  		  where to be stored.
+  		  ex:
+  		   if($_SERVER['REQUEST_METHOD'] == 'POST'){
+  		    if( isset($_FILES['filetoUpload']) && $_FILES['filetoUpload']['error] == 0){
+  		    	$uploadedFile = $_FILES['filetoUpload'];
+  		    	$destinationPath = '/path/to/your/directory_server/' . $uploadedFile['name'];
+  		    	
+  		    	//move the file to the destination location
+  		    	if(move_uploaded_file($uploadedFile['tmp_name'], $destinationPath)){
+  		    	  echo 'file moved to ' . $destinationPath;
+  		    	 } else{ echo 'failed move';
+  		    	 } else{
+  		    	 echo 'no files uploaded';
+  		    	 }}
+  		    	 
+  		- File Handling types: in addition to storing file, need also manipulate it in some way. php offers 4 functions working with files
+  			
+  			i. fopen(): function used to  open file, requires 2 args: the path of file and opening mode. the mode can be 'r' for reading, 'w' for writing
+  			(which also creates file if doen't exist), 'a' for appending(writes data at the end of the file).
+  			
+  			ii. fread(): function used to read a file,requires 2args: a file indentifier( returned by fopen()_) and max length of data to be read.
+	  			ex:$file = fopen("file.txt","r");
+	  			if($file){
+	  			 $content = fread($file, filesize("file.text"));
+	  			 echo "file content:" .$content;
+	  			 } else{ echo "Failed";
+	  			 }
+  			 
+  			iii. fwrite(): function used to write data to file,requires 2 args: a file indentifer and the string of data to be written. alos this function returns
+  			the number of bytes written, or FALSE in case of an error.
+  				ex:$file = fopen("file.txt","w");
+	  			if($file){
+	  			 fwrite($file, ("some content");
+	  			 echo "contet written";
+	  			 } else{ echo "Failed to open";
+	  			 }
+	  		
+	  		iv. fclose(): function used to close an open file,requires an args: the file handle to be closed. it is good practice to always close open files
+	  		after you are finished using them to free up system resources.
+	  			ex:$file = fopen("file.txt","r");
+	  			if($file){
+	  			//DO something
+	  			fclose($file);
+	  			 echo "file closed";
+	  			 } else{ echo "Failed to open";
+	  			 }
+  			
+  	Upload validations and security:
+  		it's important to limit the types of files that can be sent to prevent malicious files from being executed, also limiting the size of uploaded
+  		files can prevent performance or storage issues on your server as well. below some basic validations done.
+  		
+  		i. HTML file types: to validate the type of file, the 1st treatment in html allows the user to have feedback before actually submitting to php.
+  		
+  			ex:to define only image-type file can be sent,place <input> as follow:
+  			<input type="file" name="fileToUpload" id="fileToUpload" accept=".jpg, .jpeg, .png"/>
+  			
+  			- the accept attribute limits the type of files can be uploaded.
+  		
+  		ii. Validation upload in php: validating files on the server is extreamly important because it can prevent malicious file from being saved, thus
+  		creating gaps and possible security problems in application and infrastructure.
+  			
+  			- file validatons in php using $_FILES super global variable.
+		  			ex: if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+		  			exit; //terminate execution if not POST
+		  			}
+		  			
+		  			$file = $_FILES['fileToUpload'];
+		  			$fileType = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+		  			if ($file['size'] > 500000){ //500kb max file size
+		  			 echo "sorry, file size too large";
+		  			 exit;
+		  			}
+		  			 if ($filetype != 'jpg' && $filetype != 'png' && $filetype != 'jpeg'){
+		  			   echo "sorry, only jpg,jpeg and png files";
+		  			   exit;
+		  			  }
+		  			   
+		  			$resultMove = move_uploaded_file(
+		  			   $file['tmp_name'],
+		  			   'uploads/' . $file['name'] );
+		  			   
+		  			   if (!$resultMove){
+		  			     echo "sorry , ther was an error uploading";
+		  			     exit;   
+		  			     } 
+		  			     
+		  			     //if resultMove success
+		  			     echo "the file has been uploaded";
+		  			     
+		  		- in the ex. in addition to these validations, some improvements in part below.
+  			     
+  				- Restriction of upload directories:Avoid allowing files to be uploaded directly into a publicly accessible
+               			directory. this help prevent the execution of malicious files that have been loaded onto system.
+               			
+               			-Unique file names: rename the files being uploaded to a unique name using a unique name generator function.
+               			this helps to avoid filename conflicts and file overwriting.
+               			
+               			-Access control: verify user indentity and permissions before allowing file uploads. make sure only
+               			authorized users can upload files.
+               			
+               			- Anti-virus scanning: depending on the nature of applcation, want to scan uploaded files with an antivirus to
+               			ensure they donot contain malware.
+               			
+               	
+  		
+Good security practices for forms: security is an essential component of form processing in any web applications.
+  		
+  	Cross-site request forgery(CSRF): 
+  		- is an attack that manipulates an authenticated user to perform unwanted actions without thier consent.
+	  	- it occurs when an attacker creates a link or a page that generates a request to the target website where the victim is authenticated, to
+	 	prevent CRSF attacks, we can use the CSRF tokens concepts.
+	  	- CSRF token is a secret, unique and arbitrary value for each request, which the server generates and sends to the client,when the client makes
+	  	a request to the server(a data modification req), the client must include this CSRF token in the request.
+	  	- the server will then verify the CSRF token processing the req, if the token is missing or incorrect, the server will reject the request.
+	  	we can divide into 2 stages:backend(php) and frontend(html).
+	  		
+	  	PHP backend-code:
+		  	ex: session_start();
+		  	if($_SERVER['REQUEST_METHOD'] == 'POST'){
+		  	//verify the csrf token
+		  	if (!hash_equals($_SESSION['token'], $_POST['token'])){
+		  	   die('invalid csrf token');
+		  	}}
+		  		   
+		  	if(empty($_SESSION['token'])){
+		  	//generate new csrf token
+		  	$_SESSION['token'] = bin2hex(random_bytes(32));}
+		  		    
+		  	$token = $_SESSION['token'];
+	  		    	
+	  	Note: hash_equals() is a function introduced since php 5.6 that compares 2 strings in a time-safe manner.this is especially important when 
+	  	comparing hashes or in this case CSRF tokens.
+	  		
+	  	HTML frontend:
+	  	you need to include the CSRF token every form(or request from javascript),adding a hidden field to the form that contains the CSRF token.
+		  	ex: <form method="post" action="process.php">
+		  	<input type="hidden" name="token" value="<? php echo $token; ?>" >
+		  	<!--rest of your form-->
+		  	<input type="submit" value="submit">
+		  	</form>
+	  		
+	  	Note: generating the CSRF token on every request or use a cookie-based approach called a double submit cookie, where the CSRF token is sent as\
+	  	both a cookie and a form field and both must match.
+  		
+  	Protection against cross-site scripting(XSS) attacks: 
+  		- XSS attacks allow an attacker to inject malicious script into trusted websites that are thenexecuted in the user's browser.
+  		- To avoid this, escape outputs using the htmlspecialchars() function, which treats all info sent to the client as unreliable.
+		  	ex:<?php
+		  	$message = "<script>malicious()<?script>";
+		  	echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
+		  	//output:&lt;script&gt;malicious()&lt;/script&gt;
+		  	
+	Limiting form submission attempts:
+  		- Limiting the no of form submission attempts can help protect site from bruteforce attacks.this can implement in many ways,
+  		we using sessions to track the number of submission attempts.
+	  		ex:<?php
+	  		session_start();
+	  		if( !isset($_SESSION['attempts'])){
+	  		 $_SESSION['attempts'] = 0;
+	  		}
+	  			
+	  		if($_SESSION['attempts'] >= 5){
+	  		  echo " you have excede the limit";
+	  		} else{
+	  		  //process the form
+	  		 $_SESSION['attempts']++;
+  			}
+  		
+  	Preparation of SQL statements:
+  		- SQL Injection is one of the most common and damaging attacks against web applications.php offers the robust way to protect applications
+  		using 'prepared statements'. PS allow to separate SQL query data, making it impossible for attackers to manipulate queries.
+	  		ex:using mysqli() class php has,
+	  		$name = $_POST['name'];
+	  		$email = $_POST['email'];
+	  			
+	  		$connection = new mysqli('localhost', 'username', 'password', 'database');
+	  		$declaration = $connection->prepare("INSERT INTO table(name, email) VALUES(?,?)");
+	  		$declaration->bind_param("ss", $name, $email); //bind_param() indentifies that the 2 fields will be of the string type.
+	  		$declaraion->execute();
+  			
+  Sessions:
+  	- Sessions allow you to store information b/w different request from the same user.without the need to retransmit the info with each 
+  	new page load, this is useful for maintaining state in stateless web applications like HTTP.
+  			
+  	Note: stateless web refers to a protocol or communicaation model where each request is treated as an independent transaction that is unrelated
+  	to any previous or subsequent request.
+  			
+  	-> Using sessions: 
+  		- to start the session 'session_start()' function, it must be called before any HTML output.therefore, we will create
+  		the beginning of the scope of php code.
+		  	 <?php
+			 session start();
+  			 
+	  	- once the session started, we will be able to work with the super global variable $_SESSION, thus allowing us to save data that will remain
+	  	in the memory of the server that is in php.
+	  	- at certain times we need to destory all existing sessions, you can use session_destroy() function. this will remove all session data associated
+	  	with the current session.
+	  	 	<?php
+	  	 	session_destroy();
+	  			 
+	  	- session_destory() is usually used at the end of php file because once used, all sessions are deleted. A typical expl. of use is on a system
+	  	that has alogin. when the user logs out,session_destroy() will delete all relevant sessions that user.
+  			
+  	-> Session data storage:
+  		- sessions data can be stored in the $_SESSION super global, which  is an associative array.
+ 			 ex:<?php
+	 		    $_SESSION['name']="codex-ma";
+  			 	    
+  		- the data wil be stored on the server and will persist b/w requests. the duration of the session considers the session.gc_maxlifetime setting
+  		that is in php.ini; by default it is 24 mins, but you can change it accorfing to needs.
+  		- by default php locks the session file when session_start() is called and holds that lock until the script completes.
+  		- this lock prevents write conflicts, but it can also cause bottlenecks if you have lenghty operations after handling the session.in this situation
+  		we can use session_commit() to better handle sessions.
+		  	 ex:without using session_commit()
+		  	 <?php
+		  	 session_start();
+		  	 $_SESSION['name'] = 'codex';
+		  	 //a time consuming operation, such as a database query or api call
+		  	 sleep(10);
+  			 	
+  		- above exmpl, the lock on the session file will be held for as long as sleep(10); is running, means that if another request comes from the
+  		same user(or any other user, depending on the configuration) while this script is running, it will have to wait until the lock is released.
+  			ex: using session_commit()
+  			<?php
+  			session_start();
+  			$_SESSION['name'] = "codex";
+  			session_commit(); // release the session file lock
+  			 			
+  			// a time-consuming operation,such as a database query or api call
+  			sleep(10);
+  			 			
+  		- here, immediately after setting the value in the session and calling session_commit(), the lock on the session file is released. this means
+  		other requests can start and handle their own sessions without having to wait, improving concurrency.
+  				
+  		NOte:it's worth remembering that after calling session_commit(), any changes to $_SESSION will not be automatically saved unitll
+  		session_start() is called again.
+  				
+  	-> Retrieving and manipulating session data:
+  		- in all php files that need to manipulate the session data, it will be necessary to include the session_start() right at beginning.
+  		- session_start() will have an error that array key does not exist.
+			ex:<? php
+	       	        $name = $_SESSION['name']; //retrieve a value
+		  	$_SESSION['age'] = 25;// set a value
+		  	unset($_SESSION['age']); // remove a value
+  			  	   
+  		- in the above, save the value of the session in the $name var, then create a new session with the age and finally delete the session from
+  		the list of items in the super global variable.
+  			  	
+  	-> User session control:
+  		- USC can be performed by verifying the user's credentials and setting relevant session vars.
+		  	ex: after a successful login:
+		  		session_start();
+		  		//create a session
+		  		if($loginWithSuccess){
+		  		 $_SESSION['username'] = $username;
+		  		 $_SESSION['loggedin'] = true;
+  				}
+  		- also ensure that session is secure,using practices such as regenerating the session ID when changing privileges and using secure cookies with HTTPS.
+  				ex:<?php
+  				session_regenerate_id(); //regenerating session id
+  		- best practice and security measures are critical when working with sessions, especially when dealing with sesitive info such as authentication data.
+  		this includes using secure connections, proper input and output validation, and adherence to relavent safety standards.
+  						
+  Cookies:
+  	- In modern web applications, it is often necessary to store information on the client side to improve the user experience, maintain
+  	state across sessions, and provide offline capabilities.for those php has $_COOKIE feature.
+  	- cookies are small text files sent by the server to the user's browser and stores locally.they are commonly used to store session identifiers,
+  	user preferences and other data that can be read by server on subsequent requests.
+  			
+  	-> Setting a cookie in php:
+  		- to create a cookie in the user's browser, we can use the setcookie() function that php has.
+	  		ex:<?php
+	  		setcookie("name","codex",time() + 3600, "/");
+  				
+  			setcookie() code explain:
+  			* 'name': it's the name of the cookie,in this case, the name of the cookie is name.when you want to access or modify the
+  			value of this cookie in the future, this name will be used to identify you.
+  					
+  			* 'codex': its the value associated with the cookie. so, when you query the 'name' cookie, you will get the value 'codex'.
+  					
+  			* time() + 3600: defines when the cookie will expire. the time() function in php returns the current time in seconds since
+  			the epoch(January 1, 1970, 00:00:00 GMT). by adding 3600 to this timestamp, we are saying that the cookie will expire in one
+  			hour(3600 secs=60min=1hr). after this period the cookie will be automatically removed and will no longer be available.
+  					
+  			* "/": this sets the path for which the cookie is available. in this case, the cookie will be available to the entire 
+  			site(denoted by the "/"). if for example, you defined the path as "/page", the cookie would only be avaialable when the user
+  			is accessing something under the directory "/page".
+  					
+  			Note:important item is that cookie values must always be 'strings'.
+  					
+  	-> Retrieving cookie data in php:
+  		- once a cookie is set in the user's browser,it is sent back to the server on all subsequent requests until the cookie expires.
+  		- to access and read these cookies on the server, you use the $_COOKIE super global.
+  		- like $_SESSION, the super global var $_COOKIE is an associative array that contains all cookies sent by the browser in the current request.
+  		- the array key is the cookie name, and the associated value is the cookie value.
+	 		ex:<?php
+  			$name = $_COOKIE['name'];
+  						
+  		- before attempting to access a cookie, its good practice to verify that it exists to avoid warning or errors. you can do this using the isset() function.
+		 		ex:<?php
+		  		if(isset($_COOKIE['name'])){
+		  		  $name = $_COOKIE['name'];
+		  		 } else{
+		  		   echo "cookie 'name' is not set.";
+  		  		}
+  				  		
+  		- we validate if the cookie really exists and if it does not, we take some necessary action.
+  		- remember that cookie values are always returned as strings, regardless of how they were initially set.if you stored a numeric value or a serialized
+  		array as a cookie value, you will need to cast or deserialize the value back to its original type.
+  				
+  		Note: when working with cookies, always be aware that values can be changed by users as this data is saved on the browser side.never blindly trust
+  		the contests of a cookie without proper validation or sanitation.for example,avoid directly using cookie values in database queries without 
+  		an adequate security layer.
+  			
+  	-> Double submit cookie:
+  		- use of CSRF to combat attacks and commented on the use of double submit cookie.
+  				
+  		working of double submit cookie:Double submit cookie technique is relatively simple in design:
+  			1. When a form is generated for the user, a unique token is created on the server.
+  			2. This token is sent to the client in 2 ways: as a cookie and as a hidden field on the form.
+  			3. When the form is submitted, both the cookie and the form's hidden field are sent to the server.
+  			4. The server then checks that the token in the cookie matches the token in the forms hidden field.
+  				
+  		- If the token match, the request is considered legitimate. if not,its likely a CSRF attack attempt, and the request is rejected.
+	  		ex:<?php 
+	  		//generating the token and storing it in a cookie and in the form
+	  		$token = bin2hex(random_byte(32)); //create a var that is receiving a unique token value and then add this value to our cookie that we call csrf_token.
+	  		setcookie("csrf_token", $token);
+	  		?>
+  					
+  		- the forms contains the same token thats in var, one detail.
+	  		ex:<form action="process.php" method="post">
+	  		<!--other form fields-->
+	  		<input type="hidden" name="csrf_token" value="<?php echo $token; ?>" >
+	  		<input type="submit" value="send">
+	  		</form>
+  		- we added the csrf_token value to our hidden field in the form, thus allowing to capture this data when we submit the form to php for comparisons.
+  		- finally the process.php file like below
+	  		ex:<?php
+	  		if(hash_equals($_POST['csrf_token'], $_COOKIE['csrf_token'])) {
+	  		 //process form data
+	  		 } else{
+	  		 //possible csrf attack detected
+  			}
+  			
+  		Advantages and considerations:
+  			- the double submit cookie technique is attractive for its simplicity and it doesn't require the token to be stored on the server.
+  			
+  		Good cookie security practices:
+  			- inappropriate or negligent use of cookie can expose users to various risks, such as indentity theft, session hijacking and cross-site attacks.
+  			- as a result, it is vital that developers understand and implement secure practices when dealing with cookies, thereby ensuring the preotection
+  			of user information, and maintaining the integrity of the site.
+	 			ex:<?php
+	  			setcookie("name","codex", [
+	  			   'expires' => time() + 3600,
+	  			   'path' => '/',
+	  			   'domain' => 'mydomain.com',
+	  			   'secure' => true,
+	  			   'httponly' => true,
+	  			   'samesite' => 'Strict' ]);
+  				  
+  			code explain:
+	  			- 'name ' and ' codex': the name of the cookie is 'name' and its value is 'codex'.
+	  			- 'expires' : indicates when the cookie will expire, here its set to expire in  1hrs from the current time.
+	  			- 'path' : specifies the path for which the cookie will be available.using '/' means its available throughout the site.
+	  			- 'domain' : specifies the domain where the cookie will be available. this restricts the cookie to the 'mydomain.com' domain.
+	  			- 'secure' : by setting true value, the cookie will only be transmitted if the request is made via HTTPS, ensuring that cookie is not sent over insecure connections.
+	  			- 'httponly' : when set is tru, this prevents the cookie from being accessed through scripts such as Javascript.this is vital to preventing XSS attacks.
+	  			- 'samesite' : this is an additional attribute introduced to help mitigate CSRF-type attacks. when set is strict, the cookie will only be sent on
+	  			requests originating from the same registered website.
+  					   
+  			additional suggestons working with cookies:
+	  			- Avoid storing sensitive data: never store sensitive information, such as passwords or credit-card details, in cookies.even if you think about
+	  			hardcoding them, remember that cookies are easily accessible from the client side.
+	  				  
+	  			- Limit the size of cookies: it has size limit. generally,a cookie should not exceed 4kb, if you need to store large amount of data, it might be
+	  			better to  consider other alternatives such as sessions or databases.
+	  				  
+	  			- Use encryptions: if u need to store data that is not confidential,but don't wont it to be easily readable, consider using encryption.php has 
+	  			several functions that can help encrypt and decrypt data.
+	  				  
+	  			- Consider longevity: when setting a cookie, always ask yourself how long this info is relevent. avoid setting cookies with long validity periods
+	  			unless necessary.
+	  					  
+	  			- Strict validations: always validate and sanitize data before storing it in a cookie. even when reading back a cookie, do not assume it contains
+	  			data in the form or type ypu expect.
+	  				  
+	  			- Protect against attacks: in addition to the XSS and CSRF attacks,be aware of other attacks, such as injection attacks,which can be facilitated
+	  			if you do not handlecookie data properly.
+	  					  
+	  			- Third party cookies: please be aware that many browesers now block third party cookies by default due to privacy concerns this can affect how
+	  			your website interacts with third-party cookies, such as those used for advertising.
+  				   
+  		Note: web security is an even ever-evolving field. new vulnerabilities are discoverd, and new best practices are developed.
+					  
+THE PROJECT: Task Manager
+	Project Phase-1:- we can organize the project stepts using a Kanban.
+	
+		1. Login page: this allows user to enter access data, to enter the system.
+			- create login form with the username and password fieilds.
+			- the form after submitting will indentify if the username and password are correct.
+			- if the data is correct, it will be redirected to the main page.
+			- if the data is incorrect, the error will be displayed.
+		
+		2. Main Page: this page at this moment will not do anything but identify if the user is logged in or not.
+			- Add on identification page if the user session exists.
+			
+		3. Configuration file global: this file where global system settings will be centralized throughout development.
+		
+		4. Login data processing file: this file will contain the rules and logic that will involve user connection issues in the system.
+	
+	File Structures:
+	- config_global.php
+		<?php
+		session_start();
+		
+		define("TITLE", "Task Manager");
+		//temporary account
+		define("USER", "admin");
+		define("PASS", "admin123");
+		
+	- index.php
+		<?php
+		include_once 'config_global.php';
+			if(!isset($_SESSION['userLogged'])){
+				header('Location:login.php');
+			} 
+		?>
+		<!DOCTYPE html>
+		<html lang="en">
+		<head>
+			<meta charaset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+			<title><?= TITLE ?></title>	
+		</head>
+		<body>
+			<!-- contents-->
+		</body>
+		</html>
+		
+	- login.php
+		<?php
+			include_once 'process_login.php';
+		?>
+		<!DOCTYPE html>
+		<html lang="en">
+		<head>
+			<meta charaset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+			<title><?= TITLE ?></title>
+		</head>
+		<body>
+			<h1> Login</h1>
+			<form action="login.php" method="POST">
+			    <input type="text" name="user" placeholder="User" required>
+			    <input type="password" name="pass" placeholder="********" required>
+			    <button type="submit" name="login"> login</button>
+			</form>
+			
+			<?php if(!empty($error)):?>
+			<h2>Errors:</h2>
+			<p><?= $error ?></p>
+			<?php endif; ?>
+		</body>
+		</html>
+	
+	- process_login.php
+		<?php declare(strict_types = 1)
+		include_once 'config_global.php';
+		
+		//global
+		$error= "";
+		
+		if('POST' === $_SERVER['REQUEST_METHOD'] && isset($_POST['login'])){
+			onLogin(user: $_POST['user'], pass: $_POST['pass']);
+		}
+		
+		function onLogin(string $user, string $pass):void{
+			if(validate($user, $pass) == false){
+				return;// return void
+			}
+			
+			createSession();
+			redirectUserLogged();
+		}
+		
+		function validate(string $user, string $pass): bool{
+			global $error;
+			if (empty ($user) || empty ($pass)){
+				$error = "User and password are required";
+				return false;
+			}
+			
+			if (hash_equals($user, USER) || hash_equals($pass, PASS)){
+				$error = "User or password is incorrect";
+				return false;
+			}
+			
+			return true;
+		}
+		
+		function createSession(): void{
+			$_SESSION['userLogged'] = true;
+		}
+		
+		function redirectUserLogged():void{
+			header("Location:index.php");
+		}
+	
+Arrays and Collections:
+	- arrays and collections are two structures that allow developers to store and manipulate multiple data elements at once.
+	
+	Indexed arrays and associative: 
+	- arrays are data structures widely used in programmung. they allow us to store multiple values in a single variable, which is 
+	very useful in a wide variety of situations.
+	- 2types: indexed and associative.
+	- collections, which is still an array, however it has slighlty different concepts and uses a structure which it is offered by the
+	Standard PHP Library(SPL).
+	
+    Arrays: 
+    - array as a bookshelf, each book on the shelf is a data item( it could be number, word, sententce and so on.) and each book's position
+    on the shelf is how computer remembers where it is.
+    - by using the position of an array called indexed and using the name/label of an array is called associative array.
+    ex: indexed array
+	    <?php
+	    //array empty
+	    $being = array();  //declaration using array() function
+	    //or
+	    $being = [];  //declaration using square brackets. using it makes the reading clearer and more concise.
+    
+    - array with elements
+		    ex:<?php
+		    //array function
+		    $being = array("HP","LOR","M","PHP");
+		    //OR
+		    $being = ["HP","LOR","M","PHP"];
+    
+    -> Manipulating values:
+    	- to add new values in an indexed array is relatively simple. 2 ways, using array_push(), and simply using the variable name followed by square brackets.
+    		ex: $being = array();
+    		array_push($being, "PHP", "HP");  or $being [] = "PHP"; $being[]="HP";.......
+    	
+    	Note: array_push() function, when used, returns the total value of the array items.To display data from an array,don't use echo, because echo only
+    	displays values in string format, as it is an array,use the print_r() function.
+    	
+    -> Modifying values:
+    	- to access an element in an indexed array, use the array name follewed by the element's index in square bracket.usig assignment operator(=).
+	    	ex: <?php
+	    	//array
+	    	$being = ["HP", "LOR","M","PHP"];
+	    	echo $being[0]; //prints HP
+	    	$being[0] = "PB"; //changes the 1st element to pb
+	    	echo $being[0]; //PB
+    	
+    -> foreach loop:
+    		ex:<?php
+    		foreach( $bestSellers as $index => $book){
+    		  $position = $index+1;
+    		  echo "{$position}: {$book}\n";
+    		 }
+    		- $index var represents the current key in the array( which will be 0,1,2 and so on..) and $book is the current array value at that position.
+    	Note: if we do not need to use $index in foreach loop we can simply write our foreach as:- 'foreach( $bestsellers as $book){//}'
+    
+    -> Associative array: while indexed array use integers as indexes, associative arrays allow you to use strings as indexes, proveds more flexible and intuitive way to store and access data.
+		    ex:<?php
+		    $contact=[
+		        'name' => 'codex',
+		        'email' => 'example@g.com'
+		        'phone' => '12345678' ];      => to modify $contact['age']=33; print_r($contact);
+		        
+			    ex: for loop use
+			    $contact=[
+			        'name' => 'codex',
+			        'email' => 'example@g.com'
+			        'phone' => '12345678' ];
+			    //converting the associative array to an indexed array
+			    $values = array_values($contact);
+			    //getting the no of elements in the array
+			    $count = count($values);
+			    //using the for loop to iterate over the array values
+			    for($i=0;$i<$count;$i++){
+			     echo $values[$i]. PHP_EOL;
+		     	}
+		     	
+		     	ex:foreach loop
+		     	$contact=[
+		        'name' => 'codex',
+		        'email' => 'example@g.com'
+		        'phone' => '12345678' ];
+		    	//using for each loop
+		    	foreach($contact as $key=>$value){
+		    	  echo " $key: $value" . PHP_EOL;  //PHP_EOL is pre defined constant that represent the end of line sequence, that is  the proper line break for os.
+    	 		 }
+    	  
+	-> Multi dimensional arrays:MDA allow to organize data in a hierarchical and structured way, facilitating the storage and manipulation of complex info.
+		-2 types: MD indexed array and MD associative arrays.
+			ex: MDIA below
+			$matrix = array(
+			 		array(1,2,3),        or $matrix[0][0];//o/p:1
+			 		array(4,5,6),
+			 		array(7,8,9)
+			 		);
+			 		print_r($matrix);
+			 		
+			ex: MDAA:
+			$employees=[
+			"nk" => ["age"=> 33, "position"=>"dev"],   => foreach($employees as $name => $details){//}
+			"kk" => ["age"=>34, "position"=>"hr"],
+			];
+	
+		- work with strings in array indexes, access is faster, the format is widely used when working with APIs.
+		
+	Use of arrays in real case examp...
+	- Storing form data: common use of an array is to store form data, even though the system vaiable itself, being $_POST or $_GET, is an array,
+	it's good practice to map these values into another array by doing the pertinent value treatments to avoid hacker attacks.
+			ex:<?php
+			$book=[
+			  'title' =>$_POST['title'],
+			  'author' => $_POST['author'],
+			  ];
+			  
+			  //for manipulation of data from database
+			  $stmt = $pdo->query('SELECT title,author FROM books');
+			  while($row = $stmt->fetch()){
+			    echo $row['title']. ',' .$row['author']."\n";
+			   }
+			   
+	Advanced Data Structures:
+		- Collections could be a generic term used to describe any data structure that groups together multiple values.it can be a simple array,
+		but it can also be classes offered by SPL that helps to create more optimized structures.
+		- SPL provides several classes and interfaces for working with advanced data structures.such 2 structures are SplFixedArray and SplObjectStorage.
+		
+	Functions for manipulating arrays
+	    PHP native functions:
+		- array_push(): function is used to add one or more elements to the end of an array. it returns the new number of elements in the array.
+			ex: $fruits = ['apple','banana'];
+			array_push($fruits, 'mango','orange');
+			print_r($friuts);
+		
+		- array_pop(): function removes the last element from the array,whether associative or inexed, and allows to save that value in another variable if necessary.
+			ex: $fruits = ['apple','banana','mango'];
+			$lastFruit = array_pop($fruits);
+			echo $lastFruit;
+		
+		- array_shift(): function is similar to array_pop(), but removes an returns the 1st element of an array.
+			ex:$fruits = ['apple','banana','mango'];
+			$firstFruit = array_shift($fruits);
+			echo $firstFruit;
+		
+		- array_unshift(): function adds one or more elements to the beginning of an array.
+			ex: $fruits = ['apple','banana'];
+			array_unshift($fruits, 'mango', 'orange');
+			print_r($fruits);
+		
+		- array_slice(): function returns a slice of an array, and takes 3 parameter:- the array, starting index from which part removed and (optional) the length of the part of extract.
+			ex:$fruits = ['apple','banana','mango','orange','lemon'];
+			$slicedFruits = array_slice($fruits, 1, 3);
+			print_r($slicedFruits);
+		
+		- array_splice(): function removes and.or replaces elements in an array. 2 parameters:- the array, and the starting index from which elements will be removed.
+		 and additional parameters:-(optional) the number if elements to remove, if this params isnot given, all elements from the initial index to the end of the 
+		 array will be removed. another one (optional) an array of the elements that will be inserted in place of the removed elements.
+			 ex:$fruits = ['apple','banana','mango','orange','lemon'];
+			 ex: array_splice($fruits, 2,2,['grapes','kiwi']);
+			 print_r($fruits);  // o-p: [apple,banana,grape,kiwi,lemon] //replace the fruits
+		 
+		- array_map(): function allows to apply a function to each element of one or more arrays. it is useful when to transform all the elements of an array at once,
+		without having to manually write a loop.
+		 it takes atleast 2 args:- the callback function will be applied to each element. this can be named function, an anonymous function(also known as closure), or even an object method, if its callable.
+		 and 2nd is:- one or more arrays to which the function will be applied. if more than one array is provided, the callback must accept the same number of args as the number of arrays.
+			 ex:
+			 $fruits = [Apple','Banana','Cherry','Banana','Elderberry'];
+			 $fruitsInUpperCase = arra_map(function($fruit){
+			     return strtoupper(fruits);
+			  }, $fruits);
+			  print_r($fruitsInUpperCase);
+		 
+		- array_filter(): function allowa to filter the items of an array based on a criterion defined by you. 2 parameters: the array and a callback function that defines the filtering criteria.
+		the call back function returns a boolean value true is present else false.
+			ex:$fruits = [Apple','Banana','Cherry','Banana','Elderberry'];
+			$longFruits = array_filter($fruits, function($fruit){
+			 return strlen($fruit) > 5; });
+			print_r($longFruits);
+			
+			ex:without callback to remove empty elements from an array
+			$arrayValues = [0,1,2,'',null, 'PHP',false,'8+'];
+			$arrayFiltered =  array_filter($arrayValues);
+			print_r($arrayFiltered);  //o/p:[1,2,php,8+]
+		
+		- array_reduce(): function allow to reduce an array to a single value by applying a callback function iteratively to all elements of the array.
+		it takes 3parameter, the array to be reduced, the callback function that will be applied to each array element and (optional) the startng value of the markdown.
+		the callback function must accepts 2 params: the value accumulated so far and the value of the current array element. the callback function is called for each array element, in array order,
+		and the return value of the callback function is used as the accumulated value for the next call.
+			ex:$fruits = [Apple','Banana','Cherry','Banana','Elderberry'];
+			$result = array_reduce($fruits, function($carry, $item){
+			   return empty($carry) ? $item : '$carry, $item";
+			  });
+			  echo $result; // o/p: Apple, Banana, Cherry, Banana, Elderberry.
+		  
+		- implode(): function joins arry elements into a sinle string. this can be particularly useful when you have an array of strings and want to concatenate them into a single string.
+		2 args:- the separator placed b/w array elements in the resulting string and the array whose elements will be joined.
+			ex:$fruits = [Apple','Banana','Cherry','Date','Elderberry'];
+			$result = implode(',', $fruits);
+			echo $result; // Apple,Banana, Cherry, Date, Elderberry
+		
+		- explode(): function is the opposite of the implode() function. while implode() joins the elements of an array into a single string, explode() breaks a string into an array, based on a specified separator.
+		2 args: the separator-the string will use to wrap the main string and the string we want to split.
+			ex:$fruitString = 'Apple,Banana, Cherry, Date, Elderbery';
+			$fruits = explode(',' ,$fruitString);
+			print_r(fruits);
+		
+		- sort(): function sorts an array in ascending order.
+			ex: fruits = ['banana', 'apple', 'mango','lemon'];
+			sort($fruits);
+			print_r($fruits);
+		
+		-resort(): function sorts an array in descing order.
+			ex: fruits = ['banana', 'apple', 'mango','lemon'];
+			resort($fruits);
+			print_r($fruits);
+		
+		-asort(): function sorts an array in ascending order, maintaining the association b/w indices and valus.
+			ex: $fruits = ['a' => 'banana','b'=>'apple','c'=>'mango'];
+			asort($fruits);
+			print_r($fruits);// b=>apple, a=>banana ,c=>mango
+		
+		-arsort(): function sorts an array in decending oder, maintaining the association b/w indices and values.
+			ex: $fruits = ['a' => 'banana','b'=>'apple','c'=>'mango'];
+			arsort($fruits);
+			print_r($fruits);// c=>mango, a=>banana , b=>apple
+			
+		- ksort(): function sorts an array by keys in ascending order.
+		 	ex: $fruits = ['a' => 'banana','b'=>'apple','c'=>'mango'];
+			ksort($fruits);
+			print_r($fruits); //'a' => 'banana','b'=>'apple','c'=>'mango'
+		
+		- krsort(): function sorts an array by keys in descending order.
+			ex: $fruits = ['a' => 'banana','b'=>'apple','c'=>'mango'];
+			krsort($fruits);
+			print_r($fruits); //'c'=>'mango','b'=>'apple','a' => 'banana'
+		
+	    PHP Enhanced functions:
+	    	- Array unpacking: array unpacking inside arrays, was already available before php8,but it was limited, in v8 and later,
+	    	it becomes more flexible and powerful.
+		    	ex: prior v8, unpack array inside another array,but only in non-associative form.
+		    	$part1 = [1,2,3];
+		    	$part2 = [4,5,6];
+		    	$combined = [...$part1, ...$part2];
+		    	 //in v.8 can unzip associative arrays, which hold keys during unzipping.means merge associative array.
+		    	 $array1 = ['a'=> 'Apple', 'b'=>'Banana'];
+		    	 $array2 = ['c'=>'Cherry', 'd'=>'Date'];
+		    	 $combined = ['e'=>'Elderberry', ...$array1, ...$array2];
+		    	 
+		    	 //using foreach loop
+		    	 $users =[
+		    	 ['name'=>'nk','age'=>33],
+		    	 ['name'=>'kk', 'age'=>44] ];
+		    	 foreach( $users as ['name'=>$name, 'age'=>$age] ){
+		    	    echo "Name:$name, Age: $age\n";
+		    	   }
+	    	   
+	    	- array_is_list(): function is new to v8.1. this checks if an array is a list, which means that the array is an indexed array
+	    	with keys starting at 0 and sequentially incrementing by 1 for each value.
+	    	ex:$array = ['Apple','Banana','Cherry'];
+	    	$arry2 = [1=>'Apple', 0=>'Banana',2=>'Cherry'];
+	    	$array3 = [1=>'Apple,'Banana','Cherry'];
+	    	
+	    	var_dump(array_is_list($array1));// bool(true)
+	    	var_dump(array_is_list($array2));// bool(false)
+	    	var_dump(array_is_list($array3));// bool(false)
+	    	
+	    	- array_key_first(): function returns the 1st key of the array.
+		    	ex:$fruits = ['maca','banana','laranja'];
+		    	$firstIndex = array_key_first($fruits);
+		    	echo $firstIndex; //o/p:0 // in this using an indexed array the 1st value will always be 0, however if we were using an associative array,
+		    	we ould have the value of the 1st index of it.
+	    	
+	    	- array_key_last(): returns the last key of the given array.
+	    	    	ex:$fruits = ['maca','banana','laranja'];
+	    		$firstIndex = array_key_last($fruits);
+	    		echo $firstIndex; //o/p:2  //its useful when need to get the last index of the array, whether indexed or associative.
+	    	
+	Project Phase-2:Task manager
+	    New Implementations
+		
+		1.index.php: add new methods that allow the user to register or list tasks.
+			- add from to register a task, this will only contain the task description field.
+			- save what was added in the form in an array and subsequently, save th array in a session.
+			- on the main page, list all the items that are saved in the array.
+			
+		2. process_task.php: responsible for managing HTML actions with php
+			- add function to add tasks.
+			- add function to mark a completed task
+			- add function to delete a task
+			- add function to delete all task.
+			
+		3. process_tasks,php: use as an analogy to OOP, where all the functions and logic of the actions used in process_tasks.php will be.
+		
+	    FIle structure:
+	    config_global.php
+	    index.php
+	    login.pgp
+	    process_login.php
+	    process_tasks_class.php
+	    process_tasks.php
+	    
+OOP Advanced Features of PHP8+
+	Most significant advantages of OOP oriented development are:
+	- Modularity makes organization easier: can group related functionality into a single class, making the code easier to understand and maintain.
+	- Code reuse inheritance: classes can inherit characteristics from other classes, allowing to reuse existing code,saving time and effort.
+	- Easy to change: if a feature needs to be changed,usually only need to make the changes in on place(in the class) rather than in multiple
+	places in the code.
+	- Encapsulation access control: can control who has access to which parts of your object, making the code more secure and robust.
+	- Abstraction simplicity: OOP allows to think about problems more abstractly, which often makes it easier to develop solutions.
+	- Polymorphism flexibility: Objects from different classes can be treated as objects from a common class, making the code more flexible and easier to extend.
+	
+	Class: is essentially a template or a sketch that defines the structure and behavior of objects that will be created based on it.
+	class encapsulates data in the form of properties and behaviors in the form of methods:
+		- Properties: these are vars that belong to a class. they represent the data or state of an object created fom that class.ex:name, age are from class person.
+		- Methods: these are functions that belong to class, they represent the behavior of objects and generally operate on properties of the class.
+	
+		- the property and methods terminologies are designed to reinfore the idea that working with objects, which are essentially models of real world
+		or conceptual things. these objects have characteristics and behaviors, and terminology reflects this.
+				ex:
+				class Person{
+				   public string $name;
+				   public int $age;
+		   
+				   public function greeting(){
+				      return "Hello, name is {$this->$name} and i'm {$this->$age} years old";
+				      }}
+				      
+			- Method declaration: method is declared with the public keyword, followed by the method name, and a set of paranthesis. methods can be
+			public, private or protected, which defines their level of accessibility.
+			- Method body: inside the curly brackets{} of the method, we place the code that defines what the method does.
+			- the $this keyword: within a method, the $this keyword is used to access the properties or the other methods of the same object.
+			
+		- the reserved word $this: $this is a special variable ,it refers to the object itself on which the code is being executed.it's used methods of a 
+		class to access its properties and methods.
+		//dont put this type cause errors.
+		$this = "my value", you will have an error like the one below
+		fatal error: connot re-assign $this.
+		
+		 $person = new Person(); //creating person object for the Person class
+		 $person->name ="code";
+		 $person->age=33;
+		
+		- the '->' operator is used to access the properties and methods of an object. Note that do not use '$' when accessing properties through
+		 an object(it's $person->name, not $person->$name).
+		- can call any public method defined in the class using the -> operator again, 
+			ex: echo $person->greeting();
+			// o/p: Hello, my name is code and i'm 33 years old.
+	
+	Encapsulation: adding access protection to a class.
+		Access Modifier:
+		1. public: it can be accessed from anywhere inside or outside the class.when defined public properties and methods,can invoke them
+		through variable.
+			ex:$person->age=34;
+			echo $person->greeting();
+		2. private: it can only be accessed within the class where they were declared, that is ,if we tried to use them in the variable that
+		contains the class object,  it would not work and there would be an error.
+		ex:class Person{
+			public string $name;
+			private int $age;}
+			// if try to use $person->age will get the error: fatal error:Uncaught error: cannot access private property Person::$age
+			
+		// This identifies that cannot access private property if its not inside the class.
+		class Person{
+		   public string $name;
+		   private int $age;
+		    public function greeting(int $age){
+		        $this->age = $age;\
+		          return "Hello, my name is {$this->name} and {$this->age} years old";
+		 }}
+		 Note: in case of private methods or properties, when the class is inherited, the children do not inherit these attributes.
+		3. protected: when a property or method is marked as protected, it can only be accessed within the class in which it was defined
+		and/or also within all classes that inherit from that class.
+		ex:
+		class Person{
+		    public string $name;
+		    protected int $age;
+		    }
+		    // if changed the $age property from private to protected, so the rule is the same.will not be able to use the property throgh
+		    $person->age. however,within the class, we can change the value and when we inherit this class, the childern (classes) will also
+		    access to this property.
+		    
+	PHP Magic Methods:
+		- Magic methods are special functions, that start with 2 underscores( __ ), they are automatically called by php in certain situations.
+		- for example, the __construct() method is called when a new object is created, and __destruct() is called when an object is destroyed.
+			
+			1. __construct(): method automatically called whenever a new object of the class is created. it generally serves to initialize 
+			the objects properities. for example, we could define values for the persons name and age by default in the Person class without\
+			needing to declare it.
+			ex:class Person{
+				public string $name;
+				public int $age;
+				
+				public function __construct(string $name, int $age){
+				    this->name = $name;
+				    this->age = $age;}
+				    
+				    public function greeting(){
+				    return "hello........";
+				    }}
+			Note: __construct method always be defined with the public type,cause it needs to have visibility whenever we instantiate the
+			class.ex:$person = new Person("code",33);
+			echo $person->greeting();
+			
+				-> __construct() promotion in v8: introduced a feature called property promotion in constructor that simplifies the process
+				of defining and initializing properties in a class.with this feature,can declare and initialize props directly in constructor
+				parameters. this eliminates the need to write additional code to assign values to properties.
+				ex:class Person{
+				  public function __construct(public string $name, public int $age){}  }
+				  
+			2. __destruct(): this method is automatically called when an object is destroyed or goes out of scope. it is often used to free up 
+			resources that the object may have allocated.
+			ex:class Person{
+				public function __construct(){
+					echo "Person object created";
+				}
+				
+				public function __destruct(){
+					echo "Person object destroyed";
+				}}
+				$person = new Person(); // o/p: person object created
+				unset($person);// o/p: person object destroyed
+				
+			-> __get(): this method is automatically called when try to access a property that is private or protected or that has not been defined.
+			ex: class Person{
+				private int $age=30;
+				public function __get(string $propertyName){
+					return $this->{$propertyName};
+				} }
+				$person = new Person();
+				echo $person->age; // o/p:30
+				
+				- the __get() magic method is very useful for accessing the properties of a class dynamically.wiithout having to declare multiple
+				gets for each existing property.
+				
+			-> __set(): the method is same as __get(), however, instead of retrieving a value we can set a value to our property.
+			ex: class Person{
+				private int $age;
+				
+				public function __set(string $propertyName, mixed $value){
+					return $this->{$propertyName} = $value;
+				} }
+				$person = new Person();
+				$person->age = 45;
+				echo $person->age; // o/p:45
+				
+			-> __cal(): this method is called automatically when you try to call a method that has not been defined or is private or protected. its like
+			the __set and __get methods.
+				ex:class Person{
+					private function talk(){
+					   echo "hi";
+					}
+					
+					public function __call(string $nameMethod, mixed $args){
+					    echo "you tried calling '$nameMethod' method.";
+					    print_r($args);
+					}}
+					$person = new Person();
+					$person->talk("Hi"); //you tried calling 'talk' method.Array([0]=>'Hi')
+			
+			Note: the magic methods in php offers a powerful and flexible way to customize the default behavior of objects in specific situations. they are
+			automatically called at specific times during the life of an object, allowing the execution of custom actions, such as initialization, destruction
+			access to inaccessible properties and calling undefined methods.
+			
+		New PHP Updates:
+			1. Typed properties: v7 allows to define types for the properties of a class, this forces php to check the type of value assigned to a property,
+				making the code safer.
+				ex:class Person{
+					public string $name;
+					public int $age;
+				}
+			- the main advantage of this it helps avoid errors,such as assigning a string to a property that should be a number and makes the code self-explanatory.
+			
+			2. Readonly properties: are new addition to v8 that allows to create properties that can only be initialized once and can't
+			be changed later.
+				ex: class Person{
+					public readonly string $nome;
+					public readonly int $idade;  }
+			- this is useful for creating immutable objects and to ensure that once a property is initialized, it can't be accidently changed elsewhere in the code.
+			
+	Inheritance:
+		- it's one of the pillars of object-oriented programming.
+		- Inheritance allows one class(child class) to inherit characteristics(methods and properties) from another class(parent class).
+		- this promotes code reuse and helps organize the class hierarchy efficiently.
+			ex: class Animal{
+				public function makeNoise(){
+					echo "making some noise";
+				}}
+				class Dog extends Animal{}
+				class Cat extends Animal{}
+				$dog = new Dog(); $dog->makeNoise(); //making some noise..
+				
+				$cat = new Cat(); $cat->makeNoise();  //making some noise..
+			
+		- extends: the extend keyword is used to establish the inheritance relationship.it indicates which class the new class is inheriting from.
+		- Access to inherited properties and methods: child classes can access the public or protected properties and methods of the parent class using $this.
+		
+	    Polymorphism in inheritance:
+	    	- Polymorphism allows objects from different classes to behave in a similar way.	
+			    	ex: class Dog extends Animal{
+			    		public function makeNoise(){
+			    			echo "barking";
+			    		}}
+			    	    class Cat extends Animal{
+			    	    	public function makeNoise(){
+			    	    		echo "Meowing";
+	    	    			}}
+		- each of these child classes overides the makeNoise() method with its own specific behavior, now returns different form one is invoked.
+				ex:$dog = new Dog(); $dog->makeNoise();//barking
+				$cat = new Cat();  $cat->makeNoise(); //meowing
+			
+			- Method overriding: child classes can override methods inherited from the parent class, providing a specific implementation for method.
+			- Multiple layers of inheritance: its possible to have multiple layers of inheritance, where a child class can inherit from another class
+			that is also a child class.
+	    	
+	    	-> Accessing parent class with parent::
+	    		- when a child class overrides a parent class method, its sometimes useful to call the original version of the parent class method. to do
+	    		this, we use parent::nameMethod().
+	    		- parent::nameMethod(): parent:: is used to access the method of the parent class. nameMethod() is name of the method want to call.
+	    		- Calling constructures from the parent class: this useful when we are working with constructors. can call parent class constructure
+	    		using parent::_construct().
+	    		- Access to properties: similarly, parent::$nameProperty is used to access properties of the parent class.
+	    		
+			    	ex: class Animal{
+			    		public function makeNoise(){
+			    		  echo " making some noise....\n";
+			    		 }}
+			    	    class Dog extends Animal{
+			    	    	public function makeNoise(){
+			    	    	   parent::makeNoise();
+			    	    	   echo "barking";
+			    	    	   }}
+			    	    class Cat extends Animal{
+			    	    	public function makeNoise(){
+			    	    	   parent::makeNoise();
+			    	    	   echo "Meowing";
+			    	    	   }}
+			    	    	   
+			    	    $dog = new Dog(); $dog->makeNoise();
+			    	    $cat = new Cat(); $cat->makeNoise();
+	    
+	    Abstract classes:
+	    	- it's an important concept in object-oriented programming(OOP).It acts as a template or skeleton for other classes that extend it, providing
+	    	a basic structure for functionality that must be shared by all its subclasses.
+	    	- Abstract classes are useful when want to provide a common structure for a group of related classes,but each of them can have specific impplementations
+	    	for their methods.They allow the definition of a contract that must be followed by all subclasses, ensuring consistent behavior.
+	    	
+		    	ex: abstract class Shape{
+		    		abstract public function calculateArea(): float;}
+		    		
+		    		class Square extends Shape{
+		    		  private float $sideLength;
+		    		  
+		    		  public function __construct(float $sideLength){
+		    		     return $this->sideLength = $sideLength; }
+		    		     
+		    		  public function calculateArea(): float{
+		    		     return $this->sidelength * $this->sideLength;}}
+		    		     
+		    		class Circle extends Shape{
+		    		   private float $radius;
+		    		   
+		    		   public function __construct(float $radius){
+		    		       $this->radius = $radius;}
+		    		       
+		    		   public function calculateArea(): float{
+		    		       return M_PI * $this->radius * $this->radius;
+	    		       }}
+	    	some situations that the abstract class has:
+	    	- Impossibility of direct instantiation: a fundamental characteristic of abstract classes is that they can't be instantiated directly.
+	    	that is, you can't create an object from an abstract class. it exists mainly to be inherited by other classes.
+	    	- Abstract methods: Abstract classes usually contain one or more abstract methods. an abstract method is a method declared without implemtation.
+	    	it serves as a contract or promise that any class that inherits from the abstract class must implement this methos. in other words, child
+	    	classes are required to provide a concrete implementation for all inherited abstract methods.
+	    	- implementation in subclasses: All classes that inherit from an abstract class must implement all abstract methods that were defined by the
+	    	parent class. This ensures that child classes have specific functinality and do not just inherit the basic structure.
+	    
+	    Final classes and methods:a final class that cannot be inherited by other classes. it is marked as final by using keyword final before the class keyword.
+	    - this means that you cannot extend(inherit) a final class by creating subclasses from it.
+			    ex: final class FinalClass{
+			    	//final class content
+			    	}
+			    	
+			    	//trying to extend final class will generate an error
+			    	class SubClass extends FinalClass{}
+	    	
+	    - final method is in class that cannot be overridden by child classes. this is useful when want to ensure that the implementation of a specific 
+	    method remains the same across all subclasses.
+			    ex: class BaseClass{
+			    	final public function finalMethod(){
+			    	//final method content }}
+			    	
+			    	class SUbClass extends BaseClass{
+			    	//trying to override a final method will generate an error
+			    	public function finalMethod(){ }  }
+	    	
+	    Final Classes: declaring a class as final can have several implications and benifits, which are crucial for maintaining the robustness and integrity of code.
+	    	- Prevent unwanted inheritance: when declare as final class, signaling that this class should not be extended, this is useful when you want to prevent other
+	    	parts of the code from modifying the fundamental behavior of the class.
+	    	
+	    	- Security and integrity: Final classes can be used to ensure that certain functionality or data structures are not inappropriately changed,
+	    	which could lead to security issues or errors in the code.
+	    	
+	    	- Performance improvements: Final classes can be optimized by php, since php knowns that these classes will not be extended. this can result in
+	    	performance improvements as php does not need to perform inheritance checks.
+	    	
+	    Final methods: its play a pivotal role in the stability and predictability of class behavior,by declaring a methods as final, can enforce certain constraints and assurances.
+	    	- Fundamental behavior maintenance: When declare a method as final in class, ensuring that method will not be modified or overwritten in subclasses. this is useful
+	    	when a method has a fundamental role in the parent class, and want to ensure that this behavior is maintained in all subclasses.
+	    	
+	    	- Avoid overriding errors: sometimes modifying a method in a subclass can result in errors that are difficult to debug, by making a method as final, you can avoid
+	    	accidently overwriting it, which can help prevent potential problems.
+	    	
+	    	- Stable contracts and interfaces: when provide a class as part of an APAI or library, making methods as final,can create more stable contracts. this means that users of 
+	    	your class can trust that the behavior of methods marked as final will not change in future versions of the library.
+	    	
+	Interfaces:
+		- are very useful element in oops in php, they serve as contracts that define a set of methods that a class must implement.
+		- essentially, an interface specifies a set of actions that a class should perform but does not provide the actula implementation
+		of those actions,instead, it establishes a structure that classes must follow.
+		- Its like contracts or agreements guaranteeing that the classes implementing them have a specific set of functionalities.
+		- this promotes a consist and predictable structure in code and allows different objects to be treated uniformly if they implement the same interface.
+		
+			ex: declaraion of interface using keyword 'interface'
+			interface Displayable{
+			public function display(): string: }
+			
+			ex: implementation
+			class Product implements Displayable{
+			   public function __construct( private string $name){}
+			   
+			   public function display(): string{
+			      return "Product Name:" .$this->name;
+			      }}
+			      
+	Multiple interfaces:
+		- a class can implement multiple interfaces, which means i agrees to fulfil contracts defined by several different interfaces.
+		- this gives you significant flexibility when designing classes, allowing them to have varying behaviors and reuse code from multiple source.
+		- to implement multiple interfaces in a class, list all interfaces separated by commas when decalring the class.
+			ex: interface Logger{
+				public function Log( string $message): void; }
+				
+				interface Notifier{
+					public function sendNotification( string $message): void; }
+					
+				class EmailService implements Loger, Notifier {
+				  public function log( string $message): void{
+				  	echo "Logging: $message";
+				  	}
+				  public function sendNotification( string $message): void{
+				  	echo "Sending notification: {$message}";
+				  	}}
+			  	
+		- you can create smaller, more specific interfaces by following the Interface Segregation Principle(ISP) of the SOLID Principles. this prevents classes
+		from implementing methods they do not need.
+		
+		Benifits of Interface
+		1. Standardization: interface defines a set of standard behaviors that classes must follow, promoting standardization and cohesion in the code.
+		2. Flexibility: Classes can implement multiple interfaces, allowing them to adapt to different contexts and contracts.
+		3. Maintenance: Interfaces make maintenance easier because you can change the implementation of class without affecting interaction with other parts of
+		the code that depends on the interfaces.
+		4. Testablity: Interface programmingmakes it easier to create unit tests, as you can replace real objects with test objects that implement the same interfaces.
+		5. Polymorphism: interfaces are an important basis for polymorphism, allowing you to treat different objects uniformly when they implement the same interfaces.
+		
+	Traits:
+		- it allow to flexibly share code b/w classes without the need for inheritance.
+		- A trait is a collection of methods that can be used across multiple classes. they are like fragments of reusable code that can be incorprated into
+		different classes, allowing them to share common functionality b/w them.
+		
+				ex:declaration of traits
+				trait Logger{
+					public function log(string $message): void{
+					   echo "Logging : $message";
+					   }}
+					   
+				//using triats in classes
+				class ProductService{
+				  use Logger;   //Logger trait with the use keyword, means it now has access to trait log() method, which can be called within the class methods.
+				  
+				  public function createProduct(string $name): void{
+				    //code to create a product
+				    $this->log("Product created:$name");
+				    }}
+		   
+		Benefits of traits:
+		1. COde reuse: trait allow to reuse code across multiple classes without requiring inheritance, this helps avoid deep and complex class hierarchy.
+		2. Separation of responsibility: can divide functionality into separate traits, each with its specific resposibility, this promotes cohesion and clarity in the code.
+		3.  Flexibility: CLasses can use multiple traits, which allows them to have multiple behaviors, this is useful when you want to create flexible and modular classes.
+		
+		Traits precedence: when class uses multiple traits that define the same method, a method name conflict may occure, trait precedence allows you to set the priority
+		order of traits and determine which method shouls be used when there is a conflict. using insteadof keyword.
+				ex: trait TraitA{
+				 public function hello():void{
+				 echo "Hello from TraitA";
+				 }}
+				 
+				 trait TraitB{
+				 public function hello():void{
+				 echo "Hello from TraitB";
+				 }}
+				 
+				 class Myclass{
+				 use TraitA, TraitB{
+				 	TraitA:: hello insteadof TraitB; //Priority for TraitA
+		 		}}
+		 
+		 Method aliases:
+		 	- in addition to trait precedence, can also use method alias to rename trait methods when a naming conflict occurs. this is useful when want to keep both methods but 
+		 	need to avoid a name conflict
+			 	ex: trait TraitA{
+			 		public function hello(): void{
+			 			echo "HEllo form TraitA";
+			 			}}
+			 			
+			 		trait TraitB{
+					 public function hello():void{
+					 echo "Hello from TraitB";
+		 			}}
+		 			
+		 			class Myclass{
+		 			 use TraitA, TraitB{
+		 			    TraitA :: hello as sayHelloFromA; //alias for TraitA method
+		 			    TraitB :: heloo as sayHelloFromB;  //alias for traitB method
+		 			    }}
+		 			   
+	PHP standards recommendations(PSR):
+		- the PSR is a series of standards define by the PHP community to promote interoperability and cohesion in PHP code development.these standards covers a variety of areas,
+		from automatic class loading to code formatting.
+		- they created and maintained by PHP Framework Interop Group(PHP-FIG), a group od devs of various php libraries and structures who seek interoperability b/w their projects.
+		
+		Purpose of PSR
+		1. Interoperability: by following the psrs, code becomes more compatible with other projects and libraries that also adhere to these recommendations
+		this makes it easier to integrate third-party components.
+		2.Standardization : PSRs promote common coding standards and code orgs, making it more consistent across the php community.
+		3. Collabarations: by joining PSRs, can benefit from the colaboration of the php community, this means can leverage best practices shared by other devs.
+		
+		examples of PSRs:
+		-> PSR-1: basic coding standard establishes basic coding standard ,such as class and methods names.
+		-> PSR-2: coding style guide provides detailed guidelines for code formatting ,including indentation, spacing and braces.
+		-> PSR-3: Logging interface defines an interface for recording events and messages, useful for maintaining logs in php applications.
+		-> PSR-4: Automatic class loading defines a standard for automatically loading classes based on a directory structure, saving time and effort.
+		-> PSR-7: HTTP messages defines interfaces to represent HTTP messages, useful in context related to handling HTTP requests and responses.
+		-> PSR-12: Extended PHP code is an evolution of PSR-2, providing additional guidelines for formatting and styling php code.
+		
+	Composer: Dependency manager for PHP:
+		   Composer is a dependency management tool for PHP. it allows you to manage and install php libraries and packages in project efficiently.
+		- with composer, can specify projects's dependencies in a file called composer.json, and then composer will automatically take care of downloading and managing
+		those dependencies, ensuring that all the necessary libraries are available for project.
+		- Composer is an extremly valuable tool that will simplifty and enhance the development of projects in the long term.
+		
+		1. Starting the project with composer, run this command => 'composer init'
+		this will launch a wizard that will ask few questions about project title,descrp, author, and so on... and press enter
+		
+		2. after completing the wizard, a composer.json file will br created in the root project directory. this can define the projects dependencies and other resources for external 
+		use of other libraries.
+		
+		3. use the initial command to install dependencies and start composer working in the project. use this command 'composer install'
+		
+		4. composer will download and install all dependencies specified in the composer.json file and create a folder called vendor where these dependencies will be stored.
+		or 
+		periodically, may need to update projects dependencies to get the latest versions. 'compser update'
+		
+	Namespace:
+		- Namespaces provide an organized way to structure code and avoid name conflicts, while autoload automates class loading, making code more efficient and organized.
+		- these are fundamental feature of OOPS.
+		- in simple terms, namespaces are virtual containers that allow to group related classes, functions and constants in an isolated space.
+		ex: defining namespace
+		<?php namespace myProject;
+		class myClass{  //class content }
+		
+		<?php namespace mySecondProject;
+		class myClass{ // class content  }
+		
+		ex:using classes from other namespaces using the 'use' statement.
+		<?php use myProject\MyClass;
+		
+		$obj = new MyClass;  // we import the myClass class from the MyProject namespace, making it available for use without needing to write 
+				     //OtherNamespace\MyClass every time.
+				     
+	
+		ex: using alias for namespace
+		<?php
+		use NamespaceA\MyClass as ClassA;
+		use NamespaceB\MyClass as ClassB;
+		
+		$objA = new ClassA();
+		$objB = new ClassB();
+		
+	class Autoload: is a technique that allows php to automatically load classes when they are needed, avoiding the need to manually include class files
+	throught the code. this makes the development more efficient and keep the code organized.
+		ex: <?php
+		//manually include the class file
+		include('Myclass.php');
+		include('Myclass2.php');
+		include('Myclass3.php');
+		//[..]
+		
+		//create an instance of the class
+		$obj = new MyClass();
+		$obj->greeting();
+	
+	
+	- using the spl_autoload_register in php: its a magic function is native php function that allow to register custom functions(or class methods) as
+	autoload handlers. the main purpose is to provide a flexible way to implement custom autoload functionality, rather depends on the default autoload method.
+		ex:<?php
+		//custom autoload function
+		function my_autoload(mixed $class): void{
+		  //transform the class name into the file path
+		  $path = str_replace('\\' , '/' , $class). '.php';
+		  //checks if the file exist and include it
+		  if(file_exist($path)){
+		     include_once($path);
+		     }}
+		     
+		   //register the autoload function
+		   spl_autoload_register('my_autoload');;
+		   //now you can create an instance of the myClass class without the need to manually include file
+		   $obj = new MyClass();
+		   $obj->greeting();
+		   
+	Autoload with or without namespace: autoloading classes does not necessarily require the use of namespace, but the use of namespace is highly recommended and
+	makes it easier to organize and prevent name conflicts in larger, more complex projects. it explains details below
+		1. no namespace(not recommended): if you are not using namespace, all your global classes will be in the same global namespace. this can lead to name
+		conflicts, especially in larger projects where different parts of the code may have classes with the same name.
+		
+		2. with namespace(recommended): using namespaces allows you to organize your classes into separate namespaces, which helps avoid name conflicts.
+		when you implement autoloading of classes with namespaces, php can automatically map the class name to the correct file path, making the process
+		of including class file more efficient and organized.
+		
+	Autoload with composer: the use of autoload becomes much more robust when we use compose in conjunction with php, because composer already has optimized
+	analysis and inclusion structures that facilitate the management of complex projects.
+		- by default when start composer in the project, it already defines the autoload for your project folder following the PSR-4 standard.
+		ex:{
+			"name":book/v2",
+			"autoload":{
+				"psr-4":{
+					"Book\\V2\\": "src/"    //the autoload is pointing to scr folder, that is we can create a v2/src directory and add all our files
+					}			// and structures that we will need throughout our development within it.
+								
+				},
+			"authors":[
+				{
+				    "name":"codex",
+				    "email": "codex@exmple.com"
+				}
+				],
+			"require":{}
+		}
+		
+		- another theme is also name Book\\V2\\, which represent that files would need to have this name in namespace.
+		ex:<?php namespace Book\V2;
+		class Hello{
+		    function say(){
+		       echo "Hello PHP";
+		       }
+		       }
+		Note: autoload work with composer, index.php file must include the autoload file generated by composer.
+		ex: require_once 'vendor/autoload.php';
+		with this,already have a project that will have the use of autoload configured.
+		
+	Common problems and solutions: when working with namespace and autoload, its common to encounter some problems that can hinder developement.
+		1. Namespace error: most occured common problem when working with namespace is the occurrence of typos or naming errors in the namespace
+		declaration. this can result in classes not found and unexpected behavior.
+		
+		2. Namespace conflicts: in large projects or when using 3rd party libraries, its possible for 2 namespaces have the same name or for ambiguity errors
+		or classes not found, to resolve use alias.
+		
+		3. Class loading problems: common error when using autoload is Class not found, this occures when php cannot find the requested class.
+		
+		4. Class name collision issues: when integrating external libraries or packages you may encounter duplicate or conflicting class names.this can cause
+		cannot redeclare class errors, this case use namespace or aliases.
+		
+		5. Compatability with php8: with v8, some changes and improvements were made to the autoload system. be sure to use updated versions of libraries and packages
+		that are compatible with v8, also make sure own classes and code are up to date to take advantages ot php8 improvements.
+		
+MODEL-VIEW-CONTROLLER Architecture pattern: MVC is an architectural pattern that is widely used in creating web applications. divides 3 parts
+	1.Model: represent the applications data and business logic, it deals with data manipulation and storage.
+	2.View: it is responsible for displaying the user interface and interacting with the user, it displays the Model data to the user.
+	3.COntroller: Acts as an itermediary b/w the model and the vision, it receives user request, processes them, and updates the model an view as needed.
+	
+	- MVC helps maintain the separation of concerns in an application, making it more organized and easier to manage.for ex..for the website business logic(Model), UI(View) 
+	and control of interactions(COntroller) are well separated.
+	
+SOLID Principles of OO Design
+	- SOLID represents a set of guidelines and best practices for writing more understanable , flexible and maintainable code.
+	1. S- SIngle Resposibility Principle(SRP): each class should have only one reason to change. this means that a class should have only one task or resposibility.
+		ex: class Book{
+			private string $title;
+			private string $author;
+			
+			public function __construct($title, $author){
+				$this->title = $title;
+				$this->author = $author;
+			}
+			public function getTitle(): string{
+			  return $this->title; }
+			public function getAuthor(): string{
+			  return $this->author; }}
+		  
+			  class BookPrinter{
+			    public function print(Book $book):string{
+			          return $book->getTitle() . "by" . $book->getAuthor();
+			         }
+		 	  }
+		   
+	2. O- Open/Closed Principle (OCP): Software entites(classes, modules, functions and so on.) must be open for extension, but closed for modification. this can achieved through
+	the use of abstraction and ability to override or extend methods and properties in subclasses.
+		ex: interface BookFormat{
+			public function format(Book $book): string;
+			}
+			
+		class JSONBookFormat implements BookFormat{
+			public function format(Book $book):string{
+			    return json_encode(['title'=>$book->getTitle(),'author'=>$book->getAuthor()]);
+			}}
+			
+		class XMLBookFormat implements BookFormat{
+			public function format(Book $book):string{
+			    return "<book><title>". $book->getTitle() . "</title><author>" . $book->getAuthor() . "</author></book>";
+			}}
+			
+	3. L- Liskov Substitution Principle(LSP): this says if have a base class and a subclass of it , then you should be able to use a subclass object anywhere you would expect to use
+	a base class object , without causing problems or unexpected behavior in the program.
+	ex:the explanation of Open/Closed principle(OCP), any BookFormat(JSON,XML, or others)can be used interchangeably.
+	
+	4. I- Interface Segregation Principle(ISP): a class should not be forced to implement interfaces that it does not use.means when desinging interfaces,
+	ensure that they are specific to one functionality rather than being generic to multiple functionalities.
+	ex: the BookFormat interface is a good example,it only defines one method, which means that any class that implements that interface only needs to worry about that method.
+	
+	5. D- Dependency Inverion Principle(DIP): High-level modules should not depend on low level modules, both must depend on abstractions. this ensures that each module can be
+	modified or replaced with minimal impact on other modules.
+	ex:in the Single Resposibility Principle(SRP),, instead of coding the BookPrinter class for a specific type of book format, we rely on the BookFormat abstraction.
+	
+The Future of OOP with PHP
+1. More advanced types: such as union types and intersection types.
+2. Performance improvements
+3. New patterns and architecture
+4. Integration with modern technologies: such as containers, microservives and cloud envirnoments.
+5. Advanced tools and libraries.
+
+Handling Errors and Exceptions:
+	Erros in PHP: Bugs are an inherit part of software development, In PHP they represent unexpected problems that occur while executing a script. such as syntax errors, invalid operations
+	or access to unavailable resources.
+	
+	COmmon type of errors:
+	1. Syntax errors( Parse errors): these are caused by errors in the source code, such as forgetting a semicolon or using unbalanced parentheses.
+	2. Fatal errors: these occure when php encounter a situation that cannot be resolved, such as calling a function that does not exist or access the inaccessible file.
+	3. Runtime errors: therse occure during script execution, such as trying to divide a number by zero or accessing an array index that does not exist. ex: echo 5/0;
+	4. Warnings: These do not interrupt script execution but indicates situations that may be problematic or unwanted, such as trying to include file does not exist.
+	
+	Identifying  errors:
+	    php provides several functions and settings to handle errors.ex:error_reporting() function allows to define which errors are reported, while set_error_handler() function
+	    allows to define a custom function to handle errors.
+			    ex: using set_error_handler()
+			    function customeErrorHandler(int $errno, string $errstr): void{
+			       echo "Error found:[ $errno] $errstr";
+			      }
+			      set_error_handler(int $errno, string $errstr) => customErrorHandler($errno, $errstr));
+			      // now this will use our custom error handler
+			      echo $undefinedVar;
+	      
+	     - the customErrorHandler() function is designed to be a custom error handler. it includes 2 parameter
+	     ->$errno: an intger that represent the error number.
+	     ->$errstr: a string containing the error message.
+	     
+	Exceptions v/s Errors:
+		- Errors are unexpected problems that occur during execution(such as trying to access an undefined vars or performing an illegal operation),
+		- Exceptions are expected but unwanted situations that arise during the execution of a program. like trying to open file that doesn't exist may thrown an exception rather error.
+		ex: throw new Exception("An exceptional situation has occured!");
+		
+	Try-catch and finally:
+		- the try-catch mechanism is one of the alternative avialable in modern programming languages, including php, to handle exceptions effectively and elegantly.
+		- at its core, try-catch allows devs to encapsulate blocks of code that could potentially cause problems or exceptions and define how these exceptional situaltions should be handled.
+		
+		FLagging exceptions with throw:
+			- throw allows us to flag such condtions as exceptions.
+				ex: function calculateDivisor(float $a , float $b): float{
+					if($b == 0){
+					   throw new Exception("The divisor cannot be zero");
+					  }
+					 return $a/$b;
+				}
+			
+		Catching exceptions with try-catch:
+			- after signaling an exception with throw, we need  away to catch it and decide how to handle it, this is where try-catch comes into play.
+			- try block conatians code that can potentially thrown an exception, if an exception is thrown within this block, execution of the try vlock stops,and control is passed  to the
+			catch block, which contains the code handle the exception.
+				ex:function calculateDivisor(float $a, float $b): float{
+					if($b==0({
+					  throw new Exception(" the divisor cannot be zero");
+					}
+					return $a/$b;
+				    }
+				    try{
+				    calculateDivisor(10,0);
+				    }catch(\Exception $e){
+				       echo "Exception caught", $e->getMessage();
+			     	 }
+			      
+			Note: php7 introduced a new class Error, from which several types of runtime errors now inherit. these new types of errors(which are objects of type Error) can be thrown and caught in the same
+			way as exceptions.such as use the ArithmeticError class that handles errors related to calculations, and this would throw a DivisionByZeroError is type of ArithmeticError,allowing to use the try-catch block.
+			
+		Using finally:
+			- finally block is an optional part of the try-catch structure that,if present, will always be executed after the try-and-catch blocks, regardlee of whether an exception occured or not.
+			- the main use is ensure that certain resources are related or that certain actions are performed, regardless of the result of the code in the try block. this is particularly useful when dealing
+			with operations that require cleanup, such as closing files, disconnecting from databases, or freeing allocated resources.
+				ex:function calculateDivisor(float $a, float $b): float{
+					if($b==0({
+					  throw new Exception(" the divisor cannot be zero");
+					}
+					return $a/$b;
+				    }
+				    try{
+				    calculateDivisor(10,0);
+				    }catch(\DivisionByZeroException $e){
+				       echo "Exception caught", $e->getMessage();
+				      }
+				      finally{
+				        echo "\n Operation attempted";}
+			        
+		Catch multiples: its possible to define multiple catch blocks for a single try block, this is useful when different exceptions can be thrown in a try block, and handle them differently.
+				ex:function calculateDivisor(float $a, float $b): float{
+				    if($b==0({
+				       throw new DivisionByZeroError(" the divisor cannot be a zero");
+				      }
+				     if($a < 0)  || $b < 0){
+				        throw new InvalidArgumentException("negative numbers are not allowed");
+				       }
+				       return $a/$b;
+				       }
+				       
+				       try{								try{
+				       echo calculateDivisor(-10,2);					   echo calculateDivisor(-10,2)
+				       }catch(DivisionByZeroError $e){					 } catch (DivisionByZeroError | InvalidArgumentException $e){
+				             echo "Division error:", $e->getMessage();         or 		echo "error:, $e->getMessage();
+				       } catch(InvalidArgumentException $e){				} finally{
+				           echo "input error:", $e->getMessage();				 echo"\n operaton attempted";  }
+				          } finally{
+				              echo"\n operaton attempted";  }
+		              
+			Note: php7.1 introduces the catch multiple exceptions in a sinle catch block using the pipe(|) operator.
+		
+		Exception Class: is considered a generic class of exceptions, it servers as base class for all exceptions in php., allowing devs to generate and capture unexpected errors in controlled way.
+		- despite serving as base, the Exception class can be used as a main class to throw an exception and catch it.
+		
+			Fundamental characters of Exception class:
+			1. FLexibility: can create own custom Exception classes by extending the Exception class. this allow create specific types of exceptions for different situations,
+			make code clearer and easrier to maintain.
+			2. Message and code: the Exception class allows to specify an error message and optional code during its creation. the message provies details about the error,
+			while the code can be used to categorize errors.
+			3. Tracing: one of the most useful features of an exception is its ability to provide a stack trace. this shows the sequence of method calls that led up to the point where
+			the execution was thrown,helping devs diagnose and fix problems.
+			
+		    Basic structure: the exception class has a standard structure:
+		    	-> Properties: 
+		    		- $message: the error message
+		    		- $code: numaric error code
+		    		- $file: name of the file in which the exeption was created
+		    		-$line: the line in the file where the exception was created.
+		    	-> Methods:
+		    		- __construct($message, $code, $previous): Constructs the exceptions
+		    		- getMessage(): gets the exception message.
+		    		- getCode(): gets the exception code.
+		    		- getFile(): gets the path of the file where the exception was created.
+		    		- getLine(): gets the line where the exception was created.
+		    		- getTrace(): return the stack trace array
+		    		- getTreeAsString(): return the stack trace as a string
+		    		- getPrevious(): returns the previos exception
+		    		- __toString(): convserts the exception to a string.
+		    		
+		    using the Exception class:the exception class is designed to be used in conjuction with the try and catch blocks. instead a try block, place code that can potentially throw an
+		    exception, if this happens, execution is passed to the corresponding catch block.
+		    
+		Throwable interface:
+			- php7 introduce the Throwabble interface represent any objects that can be thrown using the throw statement.both the Exception base class and the Error class implements the Throwable interface.
+			- when using the catch block to catch throwbale instances, can effectively catch both Exception and Error. however its worth remembering that while exception is generally used to represent
+			exceptional condtions that can be handled in the code, error represents more serous errors that are, most of the time,errors in the code itself.
+				ex:with trowable, catch both error and exception in single catch block
+				//[...]
+				try{
+				    echo calculateDivisor(10,0);
+				   } catch(\Throwable $t){
+				       echo "Error or exception caught",$t->getMessage();
+			        }
+			       
+		Custom Exception class: reasons for custom exceptions classes
+			-> Domain specific: when dealing with errors specific to your applications domain, a custom exception can provide more context about the problem.
+			-> Selective catching: allows you to catch certain types of exceptions while allowing others to propagate.
+			-> Additional information: A custom exception can carry additional information about the error, making it easier to diagnose and fix.
+			
+				ex: creating custom exception
+				    class InvalidUserAgeException extends Exception{
+				         public function __construct(int $age, int $code=0, Throwable $previous=null){
+				            $message="Invalid age given:{$age}. Age must be b/w 18 and 99";
+				            parent::__construct($message, $code, $previous);
+				            }}
+				           
+				           //using the custom exception class in our code 
+				      function registerUser(string $name, int $age):void{
+				         if($age < 18 || $age > 99){
+				             throw new InvalidUserAgeException($age);
+				            }
+				            //user registration continues...
+				            try{
+				               registerUser("code",33);
+				              }catch (InvalidUserAgeException $e){
+				                  echo $e->getMessage();
+				                }
+		

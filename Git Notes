@@ -1,0 +1,301 @@
+				Git Version Control sysem(VCS)
+
+    - for single task, and managing changes to your files.
+    - its tracks every change of software projects and tells where it has changes
+    - Git originated as a command line program
+
+    History
+	- Files and folders: like project files saved in different folders for different project version
+	- Local VCS: developers write the utility programs for the managing file revisons and VCS store in the database.
+	- Centralized VCS: instead of storing projects history on the developers hard disk cvcs stored in the server.
+	- Distributed VCS: instad of single centralized repository every developer have their own local copy of the entire project.
+	like distribute the network repo like local VCS.
+
+    Git unique constraints
+	- Realiability
+	- Effecient management of large projects
+	- Support for distributed development
+	- support for non-linear development.
+
+	-> other DVCS exist on that time = GNU's Arch or David Roundy's Darcs,and BitKeeper SOftware.
+
+    The Basics steps
+
+	for the globaly configure the git username and email id's
+	=> git config --global user.name "ur name"
+	=> git config --global user.email "mail_id"
+
+
+					The Fundamental Git workflow
+
+		|working directory --'stage'-> (staged snopshot) --"commit"-> commited snapshots|
+		|	step-1	     step-2	    step-3	   step-4 	step-5		|
+
+	
+	step_1.Initialize the git repo
+		-> git init = to initialize the repository and enables the rest of features.
+		-> .git = folder/directory is created by after the git init hit enter, that stores all the tracking data of the 
+		perticular directory.
+	
+	step_2.View the repo Status
+		-> git status = if the master branch is added shows below the '#on branch master' otherwise '#Not currently on any branch'
+	
+	step_3.Stag a Snapshot
+		-> we need to explicitly tell git to add files to the repository using the command 'git add file.name file2.name'.
+	
+	Note: for multiple files to add use * symbol.
+	 
+	step_4.Commit the snapshot
+		-> git commit -m "message needed to tell the repo users"
+	 	  in the above git commit command used to added thed staged files into the database with creating SHA-1 Checksum of 
+	 	  unique id, which consist of 7 alpha Numarical value.
+					
+									   " 0
+					files -stage-> (snapshot) -commit->   0
+					 				       0
+					 				      history "
+	
+	step_5.View the repository History
+		-> git log = output the information about commit.It has commit id(alphanumarical SHA-1 checksum for the commit messages) 
+		follewed by the Author name and email-id then date ,lastly file name.
+						 				      
+								status vs log output
+						
+							status          |  	log
+							  staged	|	0
+						files , (snapshot)	|	 0
+									| 	  0 
+									|	history
+			
+    Explore the Repository's History
+	the --oneline flag is the formatting option available in the git and used for the single line output is a great way to get a 
+	high level overview of a repository.
+
+	-> git log --oneline  //use to display the commit checksums
+	-> git log --oneline file.name //exclusivly for the history of the given file with the checksum values(7 digit alphanumarical)
+
+    Note: each commit has unique ID and that displays when using the oneline flag.
+
+	View an Old Revision
+		-> git Checkout "7 digit character"  //used for the contents of a previous snapshot using the 7D unique id.
+		-> git checkout v1.0  //for the view of stable version commit
+	
+	Return to Current Version or the Master Branch
+		-> git checkout master //return to the master branch.
+		-> git checkout 'branch_name' //move to the HEAD tag to the master branch to created  new 'branch_name'
+	
+	Tag a Release
+		-> git tag -a v1.0 -m "message"   //where '-a' flag tells git to create an 'annotated tag', '-m' flag for 'descriptive 
+		message' and 'v1.0' tag to reference to official releases and other significant milestones in a software projects.
+	
+	Undo Committed Changes
+		-> git revert commit_id(7D Unique alphanumaric number)  //even if the file is reverted new commit id is generated, 
+		Undo the specified commit by applying a new commit.
+	
+	Undo Uncommitted Changes
+		-> git reset  --hard  //this changes all the tracked files to match the most recent commit. '--hard' flag is what 
+		actually updates the file. 'git reset' without any flags will simply unstage the file,leaving its content as is.
+	
+		-> git clean -f  //this will remove all untracked files.
+
+    Note: 'git reset' and 'git clean' both operates on the working directory, not on the committed snapshots and both permanently 
+        undo uncommitted changes, 'git revert' permanenently undo changes not completely removing a commit and it saves the commit in 
+        case you want to come back to it later.
+		
+					Reset  		|		Revert
+				files,  Staged		|	0
+				      (Snapshots)	|	 0
+				      			| 	  0
+				      			|	history
+		      			
+    Braches 
+    	- is an independent line of development.Is like the copy all the projects copy to new directory make some experiments if its 
+    	ok then make it back to the original directory otherwise delete the experiment.
+    	- Temporary branches like latter are called 'Topic Branches', they can later deleted when certain topics are required after.
+    	- The branch are longer running type of topic branc called 'Feature Branch'.
+	- sometimes '3 Way Merge' happen if the master branch and new branchName connects and both history different and unable to 
+	backtrack and can't find the fast-farwarding also. It result, has two parent commits.
+	- 'Hotfix branch' used to quickly patch a production release.
+	- another (other than master branch) permanent branch is called 'Develop' brach is used by some programmers. Develop branch is 
+	like more of preparation area but master branch is like public release.
+	
+    	
+        are the final component of GVS, gives us 4 core elements, are they
+	  
+	  1.The working Directory
+	  2.The staged snapshot
+	  3.Committed snapshots
+	  4.Development Branches.(used in Long-running features, quick updates, record the evolution of a project.)
+	  
+	View Existing Branches
+		-> git branch  //git branch is versatile command can used to either list branches or create them, master branch is the 
+				main branch and default branch of git.
+	
+	Note: the HEAD normally resides on the tip of a development branch.
+	
+	Create a New Branch
+		-> git branch "name of the branch"
+		
+	Rename the File_Name
+		-> git status
+		-> git rm old_fileName  //git rm tells git to stop tracking old name and 
+		-> git add new_FileName  //git add starts tracking new name(renamed) file
+	
+	Merge the New Brach
+		-> git merge branchName //branchName will merge with the master branch.
+		-> git merge master   // for the master branch merge
+		
+	Note: Insted of re-creating the commits in branchName and adding them to the history of master, git reuses the existing snapshots 
+	    and simply moves the tip of master to match the tip of branchName this type of merge called 'Fast-Forward' merge.
+	
+		- Both pointing the HEAD tag to master and branchName to get rid of the new branchName branch tag delete the other 
+		branchName instead of master branch.
+		
+		-> git branch -d branchName   //'-d'flag used to remove branch other than master branch pointing the current branch.
+		-> git branch
+		-> git branch -D branchName  //force the removal of an unmerged branch(be careful: it will be lost forever).
+		
+	Note: some times instead of using 'git add', use -a flag to git commit ,This convenient parameter tells git to automatically 
+	    include all tracked files in the staged snapshot.
+	    example: git commit -a -m "commit messages with detailed is best"	
+		
+    Rebasing
+    	- The commits asterisked(*) are part of the same train of thought. Rebase help us to move branches around by changing the commit
+    	that they are based on.
+    	- Rebase allowed us to integrate the most up-to-date version of master without a merge commit.and also enable the fast-forward 
+    	merge.
+    	- also enables to manipulate individual commits, and enables fast-forward merges by moving a branch to the tip of another branch.
+    	- It effectively eliminates the need for merge commits,resulting in a completely linear History.
+    		
+    		-> git checkout new_branch
+    		-> git rebase master  //below is explain
+    		
+			    		..<-----------O <- O <- O(master)   to  ..<-----------O <- O <- O(master) 
+					..<- O<-O<-O / \O<-O(new_branch)    =>  ..<- O<-O<-O / 		\O<-O(new_branch)
+	
+	Note: before using the git rebase command git requires the which branch should be rebase to master branch( want to move)that 
+	    branch is pointing by HEAD flag like example new_branch is pointed using 'git checkout new_branch'.
+	    - Git merge --no-ff <branch-name> //to force a merge commit when git would normally do a fast-forward merge.
+	
+	Clean Up the Commit History
+		
+		-> git rebase -i master  //'-i' flag used to specify an interactive rebase
+	
+	Note: after the rebase -i master command the list of rebase commands appeared in the comment section, we can pick commands 
+	before each line to edit or combine other commits.(example command is 'pick' command used for replace the or edit the commits
+	and 'squash' command it will condense unnecessarily small commits into single, meaningfull snapshot.)
+	    
+	Interactive Rebasing Process:
+	    - Git moves the 7D_Unique-id commit to the tip of master.
+	    - Git combines the snapshots of another-7d and 7D_Unique-id.
+	    - Git stops to ask you what commit message to use for the combined snapshot.It automatically includes the messages of both
+	    commits,but you can delete that and simplify it to just Create the html page. Save and exit the next the text editor to
+	    continue.
+	    - Git repeats this process for commits next-7d and next-previous-7d. use brgin creating bio pages for the message.
+	    - Git adds the final commit on top of the commits created in the previous steps.
+	    
+	Stop to Amend a Commit
+	    - Rebase only stopped us to edit the messages of each commit but it can alter the snapshot during rebase.
+	    - It gives us to fixing premature commits that often occure during normal development.
+	    - When git starts to move the second commit to the new base, it will stop to do some 'amending', gives the opportunity to 
+	    alter the staged snapshot before committing it.
+	    
+	    	-> git rebase -i master 
+	    	-> git commit --amend  //--amend flag tells git to replace the esixting commit with the staged snapshot instead of 
+	    	creating new one.
+	    	
+	Continue the Interactive Rebase
+	    	-> git rebase --continue  //--continue flag used to continue the ongoing one.
+	    	-> git rebase --abort //--abort flag used to abandon old messy one and start over from scratch.
+	    
+	Quick one
+	- git rebase <new-base> //move the current branch's commits to the tip of <new-base>,which can be either a branch name or 
+	commit id.
+	- git rebase -i <new-base>  //perform an interactive rebase and select actions for each commit.
+	- git commit --amend  //add staged changes to the most recent commit instead of creating new one.
+	- git rebase --continue //continue a rebase after amending a commit.
+	- git rebase --abort //abondon the current interactive rebase and return the repo to its former state.
+	- git merge --no-ff <branch-name> //force a merge commit even if git could do a fast-forward merge.
+	
+	
+	Rewritting History
+	    - git checkout -b new-pages  //create a new branch and checking it out using '-b tag'.
+	    
+	Undo the Generic Commit
+	    - git reset --mixed HEAD~1  //git reset command moves the checked out snapshot to a new commit and the HEAD~1 parameter 
+	    tells it to reset to the commit that occures immediately before the cuurent HEAD.(HEAD~1 coincide with master),    
+	    --mixed flag used to preserve the working directory which contains the changes we want to separate.
+	   
+	Remove the Last Commit
+	    - git reset --hard HEAD~1   //move the HEAD bacward 1 commits adn change the working directory to match.
+	    accidently remove the currently pointing head and there is no commit history of that head related.
+	    
+	  Note: The commit that we removed from the branch is now a 'Dangling commit'.DC are those that cannot be reached from any
+	   branch and are thus in danger of being lost forever.
+	  
+	Open the Reflog
+	    - Reflog is used to record every change you make to your repository.
+	    - Reflog is a CHronological listing of history,without regard for the repository's branch structure.
+	    - git reflog   //in the result HEAD@{0} means current head,1- resulted from reseting HEAD to HEAD~1 like wise...
+	    
+	Revive the Lost Commit
+	    - Detached HEAD = HEAD is no longer on the tip of a branch.
+	    - To turn dangling commit into a full-fledged branch, all we have to do is create one:
+	    
+	      -> git checkout -b <deleted-file>  //it will have a branch that can be merged back into the project.
+	      
+	Filter the Log History
+	    - to view the differences b/w branches , we can use git's log-filtering syntax.
+	    - git log <since>..<until>  //display the commits reachable from until but not from since.These parameters can be either
+	    ID's or branch names.
+	    
+	    	-> git log new-branch..old-branch  //displays all the commits contained in old-branch that aren't in the new-branch.
+	    	
+     old method -> git log HEAD~4..HEAD  //displays the last 4 commits on the current branch.
+     new method -> git log -n 4  //this simplifies the old method to new mathod using '-n flag' as an easier way to limit out
+	    	and displays the last 4 commits from the current HEAD. 
+	
+	Merge in the REvived Branch
+	    - git log --stat  //include extra information about altered files in the log output.
+	     
+	    	-> git log HEAD..revived-branch --stat //it shows us only those commits in revived-branch that aren't in master
+	    	(since the master is the current branch,we can transfer to it's HEAD). --stat flag includes information about which 
+	    	files have been changed in each commit.
+    
+    REMOTES
+        - A Remote Repository is one that is not your own.It can be another git repository that's on your company's network,internet or
+        even the local file system.
+        
+	-'Remote Branches' act just like the local branches that we've been using, only they represent a branch in someone else's repo.
+
+    Clone the Repository(mary)
+        - git clone <remote-path>  //creates a copy of a remote Git repository
+        - git remote  //list remote repo
+        - git remote add <remote-name> <remote-path>  //add a remote repo
+        - git fetch <remote-name>  //download remote branch infomation,but do not merge anything.
+        - git merge <remote-name/<branch-name>  //merge a remote branch into the checked-out branch.
+        - git branch -r  //list remote branches
+        - git push <remote-name> <branch-name>  //push a local branch to another repo.
+        - git push <remote-name> <tag-name> //push a tag to another repository.
+       
+    Centralized Workflows
+    	- git init --bare <repository-name>  //create a git repository,but omit the working directory.
+    	- git remote rm <remote-name>  //remove the specified remote from your bookmarked connections.
+    	
+    Distributed Workflows
+        
+    
+        
+          
+	  
+The Terms
+	- Project Folder = Working Directory
+	- untracted file = that is not under the version control, means this type of files are not added to the git repo, even if these 
+	include binaries created by c progams, compiled python modules .pyc.
+	- staging = adding the file into repository. Git's term for creating a snopshot is called stagging.
+	- commiting = is like recording the staged snopshot with a descriptive message.
+	- HEAD state = Head is gits internal way of indicating the snapshots that is currently checked out.
+	- Fork =
+	- 3-way Merge = occures when you try to merge two branches whose history has diverged, it creates an extra merge commit to 
+	function as a link b/w the two branhes.
+	- merge conflict = conflicts occures when we try to merge branches that have edited same content.

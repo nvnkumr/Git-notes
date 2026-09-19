@@ -1,0 +1,206 @@
+Laravel 
+	- created by Taylor Otwell as a free open-source php web framework.
+	- it follows the MVC Architectural pattern as well as the PSR-2 coding standard and PSR-4 autoloading standard.
+	- Running a Test Driven Development(TDD) in laravel is fun and easy to implement.
+	- Hosted on the GitHub and available , and it boasts of a micro-service architecture, making it tremendously extendable and with use of custom made and or existing 3rd-party packages.
+	
+	Main Features:
+	    MVC: it uses the MVC model, there are 3 core-parts of the framework:Models, Views and COntrollers.
+	    - Controllers are the main part where most of the work is done, they connect to models to get, create or update data and display the result on views
+	    - views contain the actual HTML structure of the applications.
+	    
+	    Blade Templating ENgine: Larevel is shipped with a templating engine as blade, its quite easy to use,yet powerful.
+	    - one of the blade feature it doesn't share with other popular ones is her permissiveness; allowing the use of plain php code in blade template engine files.
+	    - BTE Files have .blade appended to file names right before the usual .php which is nothing other than the atual file extension.
+	    - as such, .blade.php is the resulting file extension for blade template files.BTE files are stored in the resources/views directory.
+	    
+	    Routing and Middleware: can define the urls of the applications with the help of  routes.
+	    - these routes can contain variable data, connect to controllers or can be wrappedn into middlewares.
+	    - 'Middleware' is mechanism for filtering HTTP requests. they can be used to interact with requests before they reach the controller and can thus modify or reject requests.
+
+	    Eloquent ORM: to connect your models to varius types of databases, laravel offers its own ORM with a large set of functions to work with, the framework also
+	    provides migration and seeding and also features rollbacks.
+	    
+	    Event Handling: the framework is capable of handling events across the application, you can create event listerners and event handlers that are similar to the NodeJs ones.
+	    
+	    Versions: v1.0 = 9 jun,2011 
+	    	      v2.0 = 24 nov, 2011
+	    	      v3.0 = 22 feb 2012
+	    	      v3.1 = 27 mar 2012
+	    	      v3.2 = 22 may 2012
+	    	      v4.0 = 28 may 2013
+	    	      v4.1 = 12 dec 2013
+	    	      v4.2 = 1 jun 2014
+	    	      v5.0 = 4 feb 2015
+	    	      v5.1(LTS)= 9 jun 2015
+	    	      v5.2 = 21 dec 2015
+	    	      v5.3 = 24 aug 2016
+	    	      v5.4 = 24 jan 2017
+	    Artisan: is the command line tool can use to control parts of the laravel, there are lot of commonds available to create models, controllers and other resources needed for development.
+	    	syntax: php artisan [command] [options][args]
+	          
+	        Parameters:
+	       - clear-compiled		: remove the complied class file
+	       - down			: put the application into maintenance mode
+	       - env			: display the current framework environment
+	       - help			: diplay help for a command
+	       - list			: lists commands
+	       - migrate		: run the database migrations
+	       - optimize		: optimize the framework for better performance
+	       - serve			: serve the application on the php development server
+	       - tinker			: interact with your application
+	       - up			: brings the application out of the maintenance mode
+	       - 'app:name' 		: set the application namespace
+	       - 'auth:clear-retests' 	: flush expired password reset tokens
+	       - 'cache:clear' 		: flush the apllication cache
+	       - 'cache:table' 		: create a migratio for the cache database table
+	       - 'config:cache' 	: create a cache file for faster configuration loading
+	       - 'config:clear' 	: removes the configuration cache file
+	       - 'db:seed' 		: seed the database with records
+	       - 'event:generate' 	: generate the missing events and listeners based on registration
+	       - 'key:generate'		: set the application key
+	       - 'make:auth'		: scaffold basic login and registration views and routes
+	       - make:console		: create a new artisan command
+	       - make:controller	: create a new controller class
+	       - make:event		: create a new event class
+	       - make:job		: create new job class
+	       - make:listener		: create new event listener class
+	       - make:middleware	: create new middleware class
+	       - make:migration		: create new migration file
+	       - make:model		: create new Eloquent model class
+	       - make:policy 		: create new policy class
+	       - make:provider		: create new service provider class
+	       - make:request		: create new form request class
+	       - make:seeder		: create new seeder class
+	       - make:test		: create new test class
+	       - migrate:install	: create new migration repository
+	       - migrate:refresh	: reset and re-run all migrations
+	       - migrate:reset		: rollback all database migrations
+	       - migrate:rollback	: rollback the last database migration
+	       - migrate:status		: show the status of each migration
+	       - queue:failed		: list all of the failed queue jobs
+	       - queue:failed-table	: create a migration for the failed queue jobs databse table
+	       - queue:flush		: flush all of the failed queue jobs
+	       - queue:forget		: delete a failed queue job
+	       - queue:listen		: listen to a given queue
+	       - queue:restart		: restart queue worker daemns after their current job
+	       - queue:retry		: retry a failed queue job
+	       - queue:table		: create amigration for the queue jobs databse table
+	       - queue:work		: process the next job on a queue
+	       - route:cache		: create a route cache file for faster route registration
+	       - route:clear		: removes the route cache file
+	       - route:list 		: list all registered routes
+	       - schedule:run		: run the scheduled commands
+	       - session:table		: create a migration for the session database table
+	       - vendor:publish		: publish any publishable assets from vendor packages
+	       - view:clear		: clear all compiled view files
+	       
+		        ex: php artisan route:list --method=GET --method=POST // for list all registered routes filterd by multiple methods, 
+	       		this include all routes that accept GET and POST methods simultaneously.
+	       
+	       -> running laravel artisan commands using php code
+	       use commands from your routes or controllers.
+	      	 	Artisan::call('command-name');
+	       		ex: Artisan:call('db:seed');
+	       
+	       -> creating and registering new artisan command
+	       		php artisan make:command [commandName]  //this will creat [commandName] command class inside app/Console/Commands directory.
+	       
+	       - inside this class you will find protected $signature and protected $description vars, it represents name and discription of your command
+	       which will be used to describe your command.
+	       - after creating command you can register your command inside app/Console/Kernel.php class where you will find commands property.
+		       ex: protected $commands = [
+		       	Commands\[commandName] :: class
+		       	];
+		       	
+		       	//then use my command via console
+		       	ex: protected $signature = 'test:command';
+		       	
+		       	whenever i run -> 'php artisan test:command' //it will call the handle method inside the class having signature 'test:command'
+		   
+		Authentication: laravel allows you to use multiple authentication types with specific guards, in laravel 5.3 multiple authentication is little
+		different from v5.2.
+			ex: Multi authentication
+		//1st need 2 different user model
+		cp App/User.php App/Admin.php  //change class name to admin and set namespace it you use models different,
+		
+		look like App\Admin.php
+		ex:<?php
+			namespace App;
+			
+			use Illuminate\Foundation\Auth\User as Authenticatable;
+			use Illuminate\Notifications\Notifiable;
+			
+			class Admin extends Authenticatable
+			{
+			    use Notifiable;
+			     protected $fillable = ['name', 'email', 'password'];
+			     protectes $hidden = ['password', 'remember_token'];
+			  }
+			  
+		- also you need create a migration for admin
+		php artisan make:migration create_admins_table
+		
+		- then edit migration file with contents of default user migration.
+		<?php
+		use Illuminate\Database\Migrations\Migration;
+		use Illuminate\Database\Schema\Blueprint;
+		use Illuminate\Support\Facades\Schema;
+		
+		class CreateAdminsTable extends Migration{
+		    /** run the migration
+		    * @return void
+		    */
+		    public function up(){
+		        Schema::create('admins', function (Blueprint $table){
+		           $table->increments('id');
+		           $table->string('name');
+		           $table->string('email')->unique;
+		           $table->string('password');
+		           $table->rememberToken();
+		           $table->timestamps();
+		           
+		           $table->softDeletes();
+		       });
+		     }
+		     /** reverse the migration
+		     * $return void
+		     */
+		     public function down(){
+		       Schema::drop('admins');
+		      }
+		     }
+		     
+		   - edit config/auth.php
+		   'guards' =>  [
+		       'web' =>[
+		           'driver' => 'session',
+		           'provider' => 'users',
+		           ],
+		        'api' => [
+		            'driver' => 'token',
+		            'provider' => 'users',
+		           ],
+		           //add admin guard
+		         'admin' => [
+		              'driver' => 'session',
+		              'provider' => 'admins',
+		              ],
+		           ],
+		           
+		           and
+		       'providers' => [
+		            'users' => [
+		                'driver' => 'eloquent',
+		                'model' => App\User::class,
+		                ],
+		               //add admin provider
+		              'admin' => [
+		                  'driver' => 'eloquent',
+		                  'model' => App\Amin::class,
+		                  ],
+		                ],
+		    - we add 2 entries, one in guards var and another in  providers vars.
+		    ex:My App\Http\Controllers\Admin\LoginController
+		    <?php
+		    

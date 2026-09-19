@@ -1,0 +1,72 @@
+for the Create of the LAravel PRojects
+	features have now 
+		- Laravel MVC
+		- Sqlite3 Database
+		- Tailwind CSS CDN
+		- no npm/no vite
+		- Dynamic Content
+		- clean,professional portfolio 
+
+1. check 
+  '~/.bashrc' in the last as the below path is there then ok otherwise run command in bash shell
+  echo 'export PATH="$HOME/.local/bin:$PATH" '  >> ~/.bashrc  
+
+2. run in teminal 'devserver start' for the nginx sever start
+	' service nginx status' to check the nginx status of running or stopped
+
+3. use this command to create laravel projects
+		 -> composer create-project laravel/laravel website-name 
+	then -> cd website-name
+	
+	Note: -> php artisan config:clear
+	      -> php artisan cache:clear  //clear configuration
+	       
+	      -> php artisan key:generate //generate application key
+	      
+	      //for permissions reset the folders if not accessible
+	      -> sudo chown -R www-data:www-data storage
+	      -> sudo chown -R www-data:www-data bootstrap/cache
+	      -> sudo chmod -R 755 storage
+	      -> sudo chmod -R 755 bootstrap/cache
+
+4. for database config
+	-> touch database/database-name.sqlite  // the location in 'website-name/database' folder
+	next update the database path in '.env' file it is in the 'website-name/.env'
+	to 'DB_CONNECTION=sqlite
+	    DB_DATABASE=/absolute/path/to/portfolio/database/database.sqlite'
+	   
+5. for create MODELS and MIGRATIONS
+	-> php artisian make:model Profile -m
+	-> php artisian make:model Project -m
+	-> php artisian make:model Skill -m
+	
+	Migrations:
+		path: database/migrations/..create_profiles_table.php
+	
+	to Run Migrations:
+	-> php artisan migrate
+	
+6. for Seeder(optional but recommended)
+	-> php artisan make:seeder PortfolioSeeder
+		path: database/seeders/PortfolioSeeder.php
+		
+	to run it:
+	-> php artisan db:seed --class=PortfolioSeeder
+	
+7. for COntroller
+	-> php artisan make:controller PortfolioController
+		path: app/Http/Controller/PortfolioController.php
+		
+8. for Routes
+	path: routes/web.php
+	
+9. for the css styling
+	path: resources/views/layouts/app.blade.php //html code
+	
+	for the page view:
+		path:resources/veiw/portfolio.blade.php
+		
+10. for run server
+	-> php artisan serve //open in the browser http://127.0.0.1:8000
+	 
+	

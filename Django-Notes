@@ -1,0 +1,10 @@
+- sudo apt install python3-venv python3-full  //for the creating the virtual envirnoment and lightweight python web development
+- python3 -m venv venv  //for the creating the virtual envrment.
+- source venv/bin/activate  //start the virtual envirnoment, everytime start the project it should be called.
+- pip install "django<4"  //installing the lessthan 4 version of django 3.x version
+- django-admin --version //to check the djnago admin version.
+- django-admin startprojects project-name //creating admin project-name.
+- python manage.py runserver --noreload  //to run the manage.py admin server with noreload.
+- python manage.py startapp app-name  //to create the new app name inside the project-name folder.
+- python manage.py makemigrations //for the migrating model if any newly added and 'app-name/migrations/0001_initial.py' file created location.
+- python manage.py migrate // for the migrated database and Operations to perform: Apply all migrations: admin, auth, contenttypes, sessions, stds

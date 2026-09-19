@@ -1,0 +1,5 @@
+Typscript:
+	- it's a js Superset( language building up on js)
+	- .ts code to .js code through tsc compiler.
+	- can gives the error with compile time.
+	- 
